@@ -1,306 +1,1244 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Kinecho - Voice Bedtime Stories</title>
-
-<style>
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
-  background: #faf7f2;
-  color: #222;
-}
-
-.container {
-  max-width: 420px;
-  margin: auto;
-  padding: 20px;
-}
-
-.hero {
-  text-align: center;
-}
-
-video {
-  width: 100%;
-  border-radius: 14px;
-  background: black;
-}
-
-h1 {
-  font-size: 20px;
-  margin-top: 12px;
-}
-
-p {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.section {
-  margin-top: 24px;
-}
-
-.section h2 {
-  font-size: 16px;
-}
-
-ul {
-  padding-left: 18px;
-}
-
-.preview {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-}
-
-.card {
-  min-width: 130px;
-  background: white;
-  padding: 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-}
-
-.footer {
-  margin-top: 30px;
-  text-align: center;
-}
-
-.btn {
-  display: inline-block;
-  background: #ff6b6b;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.small {
-  font-size: 12px;
-  color: #888;
-  margin-top: 10px;
-}
-
-/* language switch */
-.lang-switch {
-  position: fixed;
-  right: 14px;
-  bottom: 14px;
-  background: white;
-  border-radius: 12px;
-  padding: 8px 10px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  font-size: 12px;
-}
-.lang-switch select {
-  border: none;
-  outline: none;
-  background: transparent;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinecho — 把实体绘本变成家人声音故事</title>
+  <meta name="description" content="逐页拍下孩子熟悉的实体绘本，录下父母、祖辈或远方家人的真实声音。本地优先保存，支持防误触编辑锁、睡前定时与 iCloud 多设备同步。" />
+  <meta property="og:title" content="Kinecho — 家庭声音绘本" />
+  <meta property="og:description" content="拍下实体绘本，录下家人声音，让陪伴每晚都在孩子枕边。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/sample/page-1.jpg" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="hero">
-
-    <video controls autoplay muted playsinline>
-      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-    </video>
-
-    <h1 id="title"></h1>
-    <p id="desc"></p>
-
-  </div>
-
-  <div class="section">
-    <h2 id="h2_1"></h2>
-    <ul id="list"></ul>
-  </div>
-
-  <div class="section">
-    <h2 id="h2_2"></h2>
-    <div class="preview">
-      <div class="card" id="c1"></div>
-      <div class="card" id="c2"></div>
-      <div class="card" id="c3"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon.png" alt="Kinecho" width="32" height="32" />
+        <span>Kinecho</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link is-active" id="navHome">首页</a>
+        <a href="support.html" class="nav-link" id="navSupport">技术支持</a>
+        <a href="privacy.html" class="nav-link" id="navPrivacy">隐私政策</a>
+        <div class="lang-pill">
+          <span aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Language">
+            <option value="zh-Hans">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="footer">
-    <a id="btn" class="btn"></a>
-    <div class="small" id="footer"></div>
-  </div>
+  <main class="page-main">
+    <!-- Hero + Live Interactive Sample Story Player -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow" id="heroEyebrow">本地优先 · 家庭声音绘本</div>
+        <h1 class="hero-title" id="heroTitle">把家里的实体绘本，变成孩子随时能听见家人声音的睡前陪伴</h1>
+        <p class="hero-desc" id="heroDesc">不需要复杂设备。逐页拍下孩子熟悉的绘本，录下爸爸妈妈、爷爷奶奶的真实语气和呼唤——即使出差或远隔千里，晚安故事依然在枕边。</p>
+        <div class="hero-actions">
+          <a href="https://apps.apple.com/app/id6784171086" class="btn-primary" id="heroDownloadBtn" target="_blank" rel="noopener noreferrer">前往 App Store 下载</a>
+          <a href="#howItWorks" class="btn-secondary" id="heroExploreBtn">了解 3 步制作</a>
+        </div>
+        <p class="hero-note" id="heroNote">iPhone &amp; iPad 原生应用 · 免费可完整创建 1 本绘本</p>
+        <div class="trust-row" id="trustRow"></div>
+      </div>
 
-</div>
+      <div class="device-stage">
+        <div class="device-frame" aria-label="Kinecho Interactive Sample Story Reader">
+          <div class="device-screen">
+            <div class="device-notch" aria-hidden="true"></div>
+            <div class="reader-topbar">
+              <div class="reader-book-meta">
+                <p class="reader-book-title" id="bookTitle">月亮想睡觉</p>
+                <p class="reader-book-sub" id="bookSubtitle">示例妈妈 陪 小朋友 读 · 点击播放真声试听</p>
+              </div>
+              <div class="reader-badges">
+                <span class="badge-chip" id="pageIndicator">1 / 4</span>
+                <span class="badge-chip badge-chip--moon" title="Sleep Timer">🌙</span>
+              </div>
+            </div>
 
-<!-- language switch -->
-<div class="lang-switch">
-  🌍
-  <select id="langSelect">
-    <option value="en">EN</option>
-    <option value="zh">中文</option>
-    <option value="es">ES</option>
-    <option value="fr">FR</option>
-    <option value="ja">JA</option>
-    <option value="ko">KO</option>
-  </select>
-</div>
+            <div class="reader-art-wrap" id="artWrap">
+              <img src="assets/sample/page-1.jpg" alt="Storybook sample page" class="reader-art" id="pageImage" />
+              <span class="sample-tag" id="sampleTag">实录试听</span>
+            </div>
 
-<script>
+            <div class="reader-caption-box">
+              <p class="reader-caption" id="pageCaption"></p>
+            </div>
 
-const APP_STORE = "https://apps.apple.com/app/6784171086";
+            <div class="reader-audio-panel">
+              <div class="waveform-row">
+                <div class="waveform" id="waveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="time-label" id="timeLabel">0:00 / 0:13</span>
+              </div>
+              <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
 
-/* =========================
-   i18n DATA
-========================= */
-const i18n = {
-  en: {
-    title: "A bedtime story from parents’ voice",
-    desc: "Even when parents are far away, their voice stays with the child every night.",
-    h2_1: "Why families love Kinecho",
-    h2_2: "Stories from families",
-    list: [
-      "Real parental voice storytelling",
-      "Emotional bedtime connection",
-      "Remote family bonding"
-    ],
-    cards: ["Dad abroad", "Mom’s voice", "Grandma story"],
-    btn: "Download Kinecho",
-    footer: "Preserve your voice. Stay close, always."
-  },
+              <div class="reader-mode-row">
+                <div class="mode-segmented" role="group" aria-label="Playback mode">
+                  <button type="button" class="mode-btn is-active" id="modeSingleBtn">分页</button>
+                  <button type="button" class="mode-btn" id="modeContinuousBtn">连续播放</button>
+                </div>
+                <div class="page-dots" id="pageDots"></div>
+              </div>
 
-  zh: {
-    title: "来自父母声音的睡前故事",
-    desc: "即使相隔千里，父母的声音依然陪伴孩子入睡。",
-    h2_1: "为什么家庭喜欢Kinecho",
-    h2_2: "家庭故事",
-    list: ["真实父母声音", "睡前情感陪伴", "远程亲子连接"],
-    cards: ["爸爸出差", "妈妈声音", "奶奶故事"],
-    btn: "下载 Kinecho",
-    footer: "保存你的声音，让爱一直在"
-  },
+              <div class="reader-controls">
+                <button type="button" class="ctrl-btn" id="prevPageBtn" aria-label="Previous page">‹</button>
+                <button type="button" class="ctrl-play" id="playPauseBtn">▶ 试听这一页</button>
+                <button type="button" class="ctrl-btn" id="nextPageBtn" aria-label="Next page">›</button>
+              </div>
+              <p class="audio-status-msg" id="audioStatusMsg"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  es: {
-    title: "Cuentos para dormir con la voz de los padres",
-    desc: "Aunque estén lejos, la voz de los padres acompaña al niño cada noche.",
-    h2_1: "Por qué las familias aman Kinecho",
-    h2_2: "Historias familiares",
-    list: ["Voz real de los padres", "Conexión emocional", "Vínculo a distancia"],
-    cards: ["Papá lejos", "Mamá", "Abuela"],
-    btn: "Descargar Kinecho",
-    footer: "Guarda tu voz. Mantente cerca."
-  },
+    <!-- 3-Step Workflow -->
+    <section class="section" id="howItWorks">
+      <div class="section-head">
+        <span class="eyebrow" id="stepsEyebrow">简单 3 步</span>
+        <h2 class="section-title" id="stepsTitle">10 分钟，把纸质绘本做成专属有声书</h2>
+        <p class="section-subtitle" id="stepsSubtitle">告别冰冷机械配音，留下孩子最熟悉的称呼、停顿与温柔。</p>
+      </div>
+      <div class="grid-3" id="stepsGrid"></div>
+    </section>
 
-  fr: {
-    title: "Histoires du soir avec la voix des parents",
-    desc: "Même loin, la voix des parents accompagne l’enfant chaque nuit.",
-    h2_1: "Pourquoi les familles aiment Kinecho",
-    h2_2: "Histoires familiales",
-    list: ["Voix réelle des parents", "Lien émotionnel", "Connexion à distance"],
-    cards: ["Papa loin", "Maman", "Grand-mère"],
-    btn: "Télécharger Kinecho",
-    footer: "Préservez votre voix. Restez proches."
-  },
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="eyebrow" id="featuresEyebrow">为亲子场景打磨</span>
+        <h2 class="section-title" id="featuresTitle">每个细节，都围绕家长制作与孩子独立听书</h2>
+      </div>
+      <div class="grid-3" id="featuresGrid"></div>
+    </section>
 
-  ja: {
-    title: "親の声で届けるおやすみストーリー",
-    desc: "たとえ離れていても、親の声は毎晩子どもに寄り添います。",
-    h2_1: "Kinechoが選ばれる理由",
-    h2_2: "家族のストーリー",
-    list: ["親のリアルな声", "安心できる寝る前の時間", "遠くの家族をつなぐ"],
-    cards: ["単身赴任の父", "母の声", "祖母の物語"],
-    btn: "Kinechoをダウンロード",
-    footer: "声を残し、心をつなぐ"
-  },
+    <!-- Free vs Pro -->
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow" id="pricingEyebrow">透明定价</span>
+        <h2 class="section-title" id="pricingTitle">免费体验完整流程，按需升级 Kinecho Pro</h2>
+        <p class="section-subtitle" id="pricingSubtitle">免费版即可完整制作、锁定并随时播放 1 本属于自己家庭的绘本。</p>
+      </div>
+      <div class="grid-2" id="pricingGrid"></div>
+      <p class="pricing-footnote" id="pricingFootnote"></p>
+    </section>
 
-  ko: {
-    title: "부모의 목소리로 전하는 잠자리 이야기",
-    desc: "멀리 있어도 부모의 목소리는 매일 밤 아이와 함께합니다.",
-    h2_1: "Kinecho를 선택하는 이유",
-    h2_2: "가족 이야기",
-    list: ["부모의 실제 목소리", "잠자리 정서 연결", "원거리 가족 연결"],
-    cards: ["아빠 출장", "엄마 목소리", "할머니 이야기"],
-    btn: "Kinecho 다운로드",
-    footer: "목소리를 남기고 마음을 잇다"
-  }
-};
+    <!-- Family Scenarios -->
+    <section class="section" id="scenarios">
+      <div class="section-head">
+        <span class="eyebrow" id="scenariosEyebrow">家庭真实时刻</span>
+        <h2 class="section-title" id="scenariosTitle">让爱跨越工作忙碌与距离</h2>
+      </div>
+      <div class="grid-3" id="scenariosGrid"></div>
+    </section>
 
-/* =========================
-   detect language
-========================= */
-function detectLang() {
-  const lang = navigator.language || "en";
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="cta-banner">
+        <h2 id="ctaTitle">今晚就帮孩子录下第一本绘本</h2>
+        <p id="ctaDesc">几年后孩子或许不再需要哄睡，但这些声音会成为最珍贵的家庭记忆。</p>
+        <a href="https://apps.apple.com/app/id6784171086" class="btn-primary" id="ctaBtn" target="_blank" rel="noopener noreferrer">在 App Store 下载 Kinecho</a>
+      </div>
+    </section>
+  </main>
 
-  if (lang.startsWith("zh")) return "zh";
-  if (lang.startsWith("es")) return "es";
-  if (lang.startsWith("fr")) return "fr";
-  if (lang.startsWith("ja")) return "ja";
-  if (lang.startsWith("ko")) return "ko";
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html" id="footHome">首页</a>
+      <a href="support.html" id="footSupport">技术支持</a>
+      <a href="privacy.html" id="footPrivacy">隐私政策</a>
+      <a href="mailto:lovework.x@outlook.com">lovework.x@outlook.com</a>
+    </div>
+    <div id="footCopy">© 2026 Kinecho. Preserve your voice, stay close always.</div>
+  </footer>
 
-  return "en";
-}
+  <audio id="sampleAudio" preload="metadata"></audio>
 
-/* =========================
-   render
-========================= */
-function render(lang) {
-  const t = i18n[lang] || i18n.en;
+  <script>
+    const APP_STORE_URL = "https://apps.apple.com/app/id6784171086";
 
-  document.getElementById("title").innerText = t.title;
-  document.getElementById("desc").innerText = t.desc;
-  document.getElementById("h2_1").innerText = t.h2_1;
-  document.getElementById("h2_2").innerText = t.h2_2;
+    const SAMPLE_ASSETS = {
+      images: [
+        "assets/sample/page-1.jpg",
+        "assets/sample/page-2.jpg",
+        "assets/sample/page-3.jpg",
+        "assets/sample/page-4.jpg"
+      ],
+      audioZh: [
+        { src: "assets/sample/page-1.zh.m4a", duration: 12.8 },
+        { src: "assets/sample/page-2.zh.m4a", duration: 16.5 },
+        { src: "assets/sample/page-3.zh.m4a", duration: 13.6 },
+        { src: "assets/sample/page-4.zh.m4a", duration: 23.7 }
+      ],
+      audioEn: [
+        { src: "assets/sample/page-1.en.m4a", duration: 13.5 },
+        { src: "assets/sample/page-2.en.m4a", duration: 15.0 },
+        { src: "assets/sample/page-3.en.m4a", duration: 13.5 },
+        { src: "assets/sample/page-4.en.m4a", duration: 21.8 }
+      ]
+    };
 
-  const ul = document.getElementById("list");
-  ul.innerHTML = "";
-  t.list.forEach(i => {
-    const li = document.createElement("li");
-    li.innerText = i;
-    ul.appendChild(li);
-  });
+    const i18n = {
+      "zh-Hans": {
+        htmlLang: "zh-Hans",
+        pageTitle: "Kinecho — 把实体绘本变成家人声音故事",
+        nav: ["首页", "技术支持", "隐私政策"],
+        hero: {
+          eyebrow: "本地优先 · 家庭声音绘本",
+          title: "把家里的实体绘本，变成孩子随时能听见家人声音的睡前陪伴",
+          desc: "不需要复杂设备。逐页拍下孩子熟悉的绘本，录下爸爸妈妈、爷爷奶奶的真实语气和呼唤——即使出差或远隔千里，晚安故事依然在枕边。",
+          download: "前往 App Store 下载",
+          explore: "了解 3 步制作",
+          note: "iPhone & iPad 原生应用 · 免费可完整创建 1 本绘本",
+          trust: ["无广告 · 无账号", "默认本地存储", "支持防误触编辑锁"]
+        },
+        player: {
+          title: "月亮想睡觉",
+          subtitle: "示例妈妈 陪 小朋友 读 · 点击下方试听真声",
+          sampleTag: "App 内置示例试听",
+          single: "分页",
+          continuous: "连续播放",
+          play: "▶ 试听这一页",
+          pause: "⏸ 暂停播放",
+          error: "当前浏览器环境无法加载音频，欢迎下载 App 试听完整体验。",
+          captions: [
+            "第 1 页：小兔子捧着绘本，准备给打哈欠的月亮唱一首摇篮曲。",
+            "第 2 页：夜晚森林静悄悄的，风儿也放慢了脚步，陪着一起听故事。",
+            "第 3 页：星星眨眨眼睛，把妈妈温柔的声音藏进云朵里。",
+            "第 4 页：月亮盖好被子安心入睡了——点击下一页或切换连续播放体验翻页。"
+          ]
+        },
+        steps: {
+          eyebrow: "简单 3 步",
+          title: "几分钟，把纸质绘本做成专属有声书",
+          subtitle: "告别冰冷机械配音，留下孩子最熟悉的称呼、停顿与温柔。",
+          items: [
+            { title: "连拍扫描绘本页面", desc: "支持相机连拍自动裁边纠偏、相册批量选图，还能随时左右旋转 90° 摆正画面。" },
+            { title: "逐页录下家人声音", desc: "支持「保存并录下一页」连续录制流程，记下每一页的互动提示与宝宝小名。" },
+            { title: "一键锁定交给孩子", desc: "制作完锁定编辑，孩子自己翻页播放也不会误删页面或覆盖录音；睡前定时播完自动停。" }
+          ]
+        },
+        features: {
+          eyebrow: "为亲子场景打磨",
+          title: "每个细节，都围绕家长制作与孩子独立听书",
+          items: [
+            { icon: "🔒", tint: "green", title: "防误触绘本编辑锁", desc: "全部页面录完后可一键锁定；再次修改或删除需经过家长算式验证，离开或切后台自动回锁。" },
+            { icon: "🌙", tint: "indigo", title: "睡前定时 & 后台播放", desc: "支持「播完本页 / 播完本书 / 10~45 分钟」定时停止，配合可拖拽迷你浮窗，熄屏也能安心听。" },
+            { icon: "📷", tint: "amber", title: "连拍纠偏 & 缩放旋转", desc: "内置文档扫描仪自动拉直歪斜页面；阅读页支持双指缩放查看插画细节和临时旋转画面。" },
+            { icon: "☁️", tint: "indigo", title: "iCloud 多设备私有同步", desc: "使用你自己的 Apple CloudKit 私有数据库，在登录同一 Apple ID 的 iPhone 与 iPad 间同步绘本。" },
+            { icon: "🎬", tint: "red", title: "导出完整视频 & 成就卡片", desc: "生成带翻页动画和语音的 MP4 视频或二维码声音卡片，支持一键保存到系统相册发给家人。" },
+            { icon: "📦", tint: "green", title: "本地优先 & 零追踪", desc: "无账号、无广告、无第三方分析；支持导出 .kecho 单本故事包，随时备份或换机迁移。" }
+          ]
+        },
+        pricing: {
+          eyebrow: "透明定价",
+          title: "免费体验完整流程，按需升级 Kinecho Pro",
+          subtitle: "免费版即可完整制作、锁定并随时播放 1 本属于自己家庭的绘本。",
+          free: {
+            badge: "免费版 · Free",
+            name: "家庭初体验",
+            price: "¥0 / 永久免费",
+            items: [
+              "完整创建 1 本自己的家庭声音绘本 + 内置示例试听",
+              "支持连拍扫描、90° 旋转、防误触编辑锁与睡前定时",
+              "免费生成带下载二维码的声音成就卡片（可存相册）",
+              "支持单本 .kecho 文件导出备份与 30 秒标清视频预览"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 推荐年度 7 天免费试用",
+            name: "完整家庭书架",
+            price: "¥198/年 或 ¥35/月",
+            items: [
+              "不限数量创建与导入家庭声音绘本，伴随孩子一路成长",
+              "开启 iCloud 多设备私有同步，iPhone 与 iPad 无缝衔接",
+              "导出 1080P 高清无品牌水印完整视频，不限时长并可存相册",
+              "支持全书架批量打包导出备份（.kecholibrary）与苹果家人共享"
+            ]
+          },
+          footnotePrefix: "实际价格以 App Store 当前所在地区显示为准；订阅可通过 Apple ID 设置随时管理或取消。",
+          terms: "Apple 标准使用条款"
+        },
+        scenarios: {
+          eyebrow: "家庭真实时刻",
+          title: "让爱跨越工作忙碌与距离",
+          items: [
+            { title: "爸爸出差时", desc: "出发前录好两本孩子最近迷上的绘本，晚上视频结束，让熟悉的声音继续讲完后面的故事。" },
+            { title: "妈妈想稍微歇口气", desc: "感冒嗓子不舒服或加班晚归时，把锁定好编辑的绘本交给孩子，熟悉的语气依然陪在床边。" },
+            { title: "爷爷奶奶在远方", desc: "让老人用乡音录下故事，导出分享卡、视频或故事包，让跨代亲情一直被孩子听见。" }
+          ]
+        },
+        cta: {
+          title: "今晚就帮孩子录下第一本绘本",
+          desc: "几年后孩子或许不再需要哄睡，但这些声音会成为最珍贵的家庭记忆。",
+          btn: "前往 App Store 免费下载"
+        },
+        footerCopy: "© 2026 Kinecho · 本地优先的家庭声音绘本"
+      },
+      "zh-TW": {
+        htmlLang: "zh-Hant",
+        pageTitle: "Kinecho — 把實體繪本變成家人聲音故事",
+        nav: ["首頁", "技術支援", "隱私政策"],
+        hero: {
+          eyebrow: "本機優先 · 家庭聲音繪本",
+          title: "把家裡的實體繪本，變成孩子隨時能聽見家人聲音的睡前陪伴",
+          desc: "不需要複雜設備。逐頁拍下孩子熟悉的繪本，錄下爸爸媽媽、爺爺奶奶的真實語氣與呼喚——即使出差或遠隔千里，晚安故事依然在枕邊。",
+          download: "前往 App Store 下載",
+          explore: "了解 3 步製作",
+          note: "iPhone & iPad 原生應用 · 免費可完整建立 1 本繪本",
+          trust: ["無廣告 · 無帳號", "預設本機儲存", "支援防誤觸編輯鎖"]
+        },
+        player: {
+          title: "月亮想睡覺",
+          subtitle: "示例媽媽 陪 小朋友 讀 · 點擊下方試聽真聲",
+          sampleTag: "App 內建示例試聽",
+          single: "分頁",
+          continuous: "連續播放",
+          play: "▶ 試聽這一頁",
+          pause: "⏸ 暫停播放",
+          error: "目前瀏覽器無法載入音訊，歡迎下載 App 體驗完整功能。",
+          captions: [
+            "第 1 頁：小兔子捧著繪本，準備給打哈欠的月亮唱一首搖籃曲。",
+            "第 2 頁：夜晚森林靜悄悄的，風兒也放慢了腳步，陪著一起聽故事。",
+            "第 3 頁：星星眨眨眼睛，把媽媽溫柔的聲音藏進雲朵裡。",
+            "第 4 頁：月亮蓋好被子安心入睡了——點擊下一頁或切換連續播放體驗翻頁。"
+          ]
+        },
+        steps: {
+          eyebrow: "簡單 3 步",
+          title: "幾分鐘，把紙本繪本做成專屬有聲書",
+          subtitle: "告別冰冷機械配音，留下孩子最熟悉的稱呼、停頓與溫柔。",
+          items: [
+            { title: "連拍掃描繪本頁面", desc: "支援相機連拍自動裁邊糾偏、相簿批次選圖，也能隨時左右旋轉 90° 擺正畫面。" },
+            { title: "逐頁錄下家人聲音", desc: "支援「儲存並錄下一頁」連續錄製流程，記下每一頁的互動提示與小名。" },
+            { title: "一鍵鎖定交給孩子", desc: "製作完成鎖定編輯，孩子自己翻頁播放也不會誤刪頁面或覆蓋錄音；睡前定時播完自動停。" }
+          ]
+        },
+        features: {
+          eyebrow: "為親子場景打磨",
+          title: "每個細節，都圍繞家長製作與孩子獨立聽書",
+          items: [
+            { icon: "🔒", tint: "green", title: "防誤觸繪本編輯鎖", desc: "全部頁面錄完後可一鍵鎖定；再次修改或刪除須經家長算式驗證，離開或切到背景自動回鎖。" },
+            { icon: "🌙", tint: "indigo", title: "睡前定時 & 背景播放", desc: "支援「播完本頁 / 播完本書 / 10~45 分鐘」定時停止，搭配可拖曳迷你浮窗，鎖螢幕也能安心聽。" },
+            { icon: "📷", tint: "amber", title: "連拍糾偏 & 縮放旋轉", desc: "內建文件掃描器自動拉直歪斜頁面；閱讀頁支援雙指縮放與畫面旋轉。" },
+            { icon: "☁️", tint: "indigo", title: "iCloud 多裝置私有同步", desc: "使用個人 Apple CloudKit 私有資料庫，在登入同一 Apple ID 的 iPhone 與 iPad 間同步繪本。" },
+            { icon: "🎬", tint: "red", title: "匯出完整影片 & 成就卡片", desc: "產生帶翻頁動畫與語音的 MP4 影片或 QR Code 聲音卡片，支援一鍵儲存至系統相簿。" },
+            { icon: "📦", tint: "green", title: "本機優先 & 零追蹤", desc: "無帳號、無廣告、無第三方分析；支援匯出 .kecho 單本故事檔備份遷移。" }
+          ]
+        },
+        pricing: {
+          eyebrow: "透明定價",
+          title: "免費體驗完整流程，依需求升級 Kinecho Pro",
+          subtitle: "免費版即可完整製作、鎖定並隨時播放 1 本屬於自己家庭的繪本。",
+          free: {
+            badge: "免費版 · Free",
+            name: "家庭初體驗",
+            price: "NT$0 / 永久免費",
+            items: [
+              "完整建立 1 本自己的家庭聲音繪本 + 內建示例試聽",
+              "支援連拍掃描、90° 旋轉、防誤觸編輯鎖與睡前定時",
+              "免費產生含下載 QR Code 的聲音成就卡片（可存相簿）",
+              "支援單本 .kecho 匯出備份與 30 秒標清影片預覽"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 推薦年度 7 天免費試用",
+            name: "完整家庭書架",
+            price: "US$29.99/年 或 US$4.99/月",
+            items: [
+              "不限數量建立與匯入家庭聲音繪本，陪伴孩子一路成長",
+              "開啟 iCloud 多裝置私有同步，iPhone 與 iPad 無縫接續",
+              "匯出 1080P 高畫質無品牌浮水印完整影片，不限時長並可存相簿",
+              "支援全書架批次打包備份（.kecholibrary）與 Apple 家人共享"
+            ]
+          },
+          footnotePrefix: "實際價格以 App Store 所在地區顯示為準；訂閱可透過 Apple ID 設定隨時管理或取消。",
+          terms: "Apple 標準使用條款"
+        },
+        scenarios: {
+          eyebrow: "家庭真實時刻",
+          title: "讓愛跨越工作忙碌與距離",
+          items: [
+            { title: "爸爸出差時", desc: "出發前錄好孩子最近最愛的繪本，晚上視訊後讓熟悉的聲音繼續講完故事。" },
+            { title: "媽媽想稍微喘口氣", desc: "喉嚨不適或加班晚歸時，把鎖定好編輯的繪本交給孩子，熟悉的語氣依然陪在床邊。" },
+            { title: "爺爺奶奶在遠方", desc: "讓長輩用熟悉鄉音錄下故事，分享卡片、影片或檔案，讓跨代親情一直被孩子聽見。" }
+          ]
+        },
+        cta: {
+          title: "今晚就幫孩子錄下第一本繪本",
+          desc: "幾年後孩子也許不再需要哄睡，但這些聲音會成為最珍貴的家庭記憶。",
+          btn: "前往 App Store 免費下載"
+        },
+        footerCopy: "© 2026 Kinecho · 本機優先的家庭聲音繪本"
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "Kinecho — Family Voice Storybooks",
+        nav: ["Home", "Support", "Privacy"],
+        hero: {
+          eyebrow: "Local-First · Family Voice Storybooks",
+          title: "Turn physical picture books into bedtime stories in a parent’s real voice",
+          desc: "No complicated studio gear. Scan pages from books on your shelf and record Mom, Dad, or Grandparents page by page—so even miles apart, familiar warmth stays at bedtime.",
+          download: "Download on the App Store",
+          explore: "See How It Works",
+          note: "Native for iPhone & iPad · 1 complete personal book free",
+          trust: ["No Ads · No Account", "Saved Locally First", "Child-Safe Editing Lock"]
+        },
+        player: {
+          title: "The Moon Wants to Sleep",
+          subtitle: "Sample Mom for Little One · Tap Play for real narration",
+          sampleTag: "Live App Sample",
+          single: "Single Page",
+          continuous: "Continuous",
+          play: "▶ Listen to This Page",
+          pause: "⏸ Pause Narration",
+          error: "Unable to load audio in this browser preview. Try Kinecho free on iOS.",
+          captions: [
+            "Page 1: Little Rabbit holds a picture book and sings a gentle lullaby for the sleepy moon.",
+            "Page 2: The night forest grows quiet as soft breezes slow down to listen together.",
+            "Page 3: Bright stars blink above, tucking a parent’s warm voice inside drifting clouds.",
+            "Page 4: The moon pulls up its blanket and drifts to sleep—turn pages or try Continuous mode."
+          ]
+        },
+        steps: {
+          eyebrow: "3 Simple Steps",
+          title: "Turn shelf books into a voice keepsake in minutes",
+          subtitle: "Keep your natural pacing, pet names, and warmth instead of robotic text-to-speech.",
+          items: [
+            { title: "Scan or Pick Pages Fast", desc: "Use the built-in multi-page document scanner with edge straightening, batch pick photos, and rotate 90° anytime." },
+            { title: "Record Page by Page", desc: "Use \"Save & Record Next Page\" to flow naturally through the book and add playful interaction notes." },
+            { title: "Lock & Hand to Your Child", desc: "Lock editing when done so tiny taps can’t delete pages or overwrite voices, paired with a bedtime sleep timer." }
+          ]
+        },
+        features: {
+          eyebrow: "Crafted for Families",
+          title: "Designed for parents to create, and safe for kids to listen",
+          items: [
+            { icon: "🔒", tint: "green", title: "Accidental-Edit Book Lock", desc: "Lock finished books in one tap. Re-editing requires a parent math gate and automatically relocks when you leave." },
+            { icon: "🌙", tint: "indigo", title: "Sleep Timer & Background Audio", desc: "Stop after this page, end of book, or 10–45 minutes, with a draggable floating mini player." },
+            { icon: "📷", tint: "amber", title: "Scanner, Rotate & Pinch Zoom", desc: "Straighten physical pages while scanning and pinch-to-zoom illustrations cleanly in the reader." },
+            { icon: "☁️", tint: "indigo", title: "Private iCloud Sync", desc: "Sync books, photos, and voices across your iPhone and iPad using your personal Apple CloudKit Private Database." },
+            { icon: "🎬", tint: "red", title: "Full HD Videos & QR Cards", desc: "Export unlimited-length 1080p watermark-free keepsake videos or milestone QR cards straight to Photos." },
+            { icon: "📦", tint: "green", title: "Zero Tracking & .kecho Backups", desc: "No sign-ups, no analytics, and no ads. Export portable .kecho story files for local safekeeping." }
+          ]
+        },
+        pricing: {
+          eyebrow: "Simple Pricing",
+          title: "Try everything free, upgrade with Kinecho Pro anytime",
+          subtitle: "Make, lock, and play 1 complete personal family storybook for free—forever.",
+          free: {
+            badge: "Free",
+            name: "First Family Storybook",
+            price: "$0 / Free Forever",
+            items: [
+              "1 complete personal voice book + built-in sample book",
+              "Document scanner, 90° rotation, editing lock & sleep timer",
+              "Free QR voice milestone cards (save straight to Photos)",
+              "Single-book .kecho backup export & 30s SD video preview"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 7-Day Yearly Trial",
+            name: "Unlimited Family Library",
+            price: "$29.99/yr or $4.99/mo",
+            items: [
+              "Create & import unlimited local voice storybooks as your child grows",
+              "Private iCloud multi-device sync across your iPhone & iPad",
+              "Unlimited-length 1080p HD videos without brand watermark, save to Photos",
+              "Batch library backup (.kecholibrary) & Apple Family Sharing support"
+            ]
+          },
+          footnotePrefix: "Prices reflect US storefront rates and may vary by region. Manage or cancel anytime in Apple ID Settings.",
+          terms: "Apple Standard Terms of Use"
+        },
+        scenarios: {
+          eyebrow: "Real Family Moments",
+          title: "Stay close through busy nights and long trips",
+          items: [
+            { title: "Dad Traveling for Work", desc: "Record your child’s current favorite book before boarding—when video calls end, your voice finishes the story." },
+            { title: "A Restful Break for Mom", desc: "Lock a finished storybook and hand the iPad over safely when you have a sore throat or need ten quiet minutes." },
+            { title: "Grandparents Far Away", desc: "Capture regional accents, favorite nicknames, and bedtime warmth for years to come." }
+          ]
+        },
+        cta: {
+          title: "Record your child’s first keepsake story tonight",
+          desc: "Years from now bedtime routines will fade, but these familiar voices will remain.",
+          btn: "Download Kinecho Free"
+        },
+        footerCopy: "© 2026 Kinecho · Local-first family voice storybooks"
+      },
+      ja: {
+        htmlLang: "ja",
+        pageTitle: "Kinecho — 家族の声で残す読み聞かせ絵本",
+        nav: ["ホーム", "サポート", "プライバシー"],
+        hero: {
+          eyebrow: "ローカル優先 · 家族の声の絵本",
+          title: "おうちの紙の絵本を、いつでも家族の声で聴ける寝る前の宝物に",
+          desc: "特別な機材は不要です。お気に入りの絵本を撮影して、ママ・パパ・おじいちゃん・おばあちゃんの声を1ページずつ録音。離れていても、毎晩やさしい声が寄り添います。",
+          download: "App Store でダウンロード",
+          explore: "3ステップを見る",
+          note: "iPhone & iPad 対応 · 自分の絵本を 1 冊無料で作成可能",
+          trust: ["広告なし・登録不要", "端末内にローカル保存", "誤操作防止ロック"]
+        },
+        player: {
+          title: "おやすみ、おつきさま",
+          subtitle: "サンプル（ママの読み聞かせ）· 再生して試聴",
+          sampleTag: "アプリ収録サンプル",
+          single: "1ページ",
+          continuous: "連続再生",
+          play: "▶ このページを聴く",
+          pause: "⏸ 一時停止",
+          error: "ブラウザで音声を読み込めませんでした。App Storeから無料でお試しください。",
+          captions: [
+            "1ページ：こねむそうな月に、うさぎさんが絵本を開いて子守唄をうたいます。",
+            "2ページ：夜の森はしんと静まり、そよ風も足を止めてお話に耳をすませます。",
+            "3ページ：お星さまがまたたき、ママのやさしい声を雲の中にしまっておきます。",
+            "4ページ：お月さまもお布団をかけてスヤスヤ。ページ送りや連続再生をお試しください。"
+          ]
+        },
+        steps: {
+          eyebrow: "かんたん 3 ステップ",
+          title: "数分で、いつもの絵本が世界にひとつの声の絵本に",
+          subtitle: "機械音声ではない、いつもの呼びかけや間（ま）をそのまま残せます。",
+          items: [
+            { title: "ページをまとめて撮影", desc: "連続スキャン（自動傾き補正）やアルバムからの一括選択に対応。90°回転もワンタップです。" },
+            { title: "1ページずつ楽しく録音", desc: "「保存して次のページを録音」でテンポよく収録。合図やあだ名もメモに残せます。" },
+            { title: "ロックしてお子さまへ", desc: "完成後に編集ロックをかければ誤削除や上書きを防止。スリープタイマーで寝落ち後も安心。" }
+          ]
+        },
+        features: {
+          eyebrow: "親子のために設計",
+          title: "作るパパ・ママにも、聴くお子さまにもやさしい機能",
+          items: [
+            { icon: "🔒", tint: "green", title: "誤操作を防ぐ編集ロック", desc: "完成した絵本をワンタップでロック。再編集には保護者向けの計算確認が必要で、終了後は自動再ロック。" },
+            { icon: "🌙", tint: "indigo", title: "スリープタイマー & バックグラウンド再生", desc: "「このページで終了 / 本の終わり / 10〜45分」を設定可能。フローティングプレイヤー付き。" },
+            { icon: "📷", tint: "amber", title: "書類スキャン & ピンチ拡大", desc: "歪んだページを自動でまっすぐ補正。閲覧画面ではピンチ拡大・回転もスムーズです。" },
+            { icon: "☁️", tint: "indigo", title: "プライベート iCloud 同期", desc: "個人の Apple CloudKit プライベートDBを使い、同じ Apple ID の iPhone・iPad 間で安全に同期。" },
+            { icon: "🎬", tint: "red", title: "時間無制限 HD 動画 & QR カード", desc: "ブランド透かしなしの 1080p 動画を時間制限なしで書き出し、写真アプリにそのまま保存できます。" },
+            { icon: "📦", tint: "green", title: "トラッキングなし & .kecho バックアップ", desc: "アカウントも広告も分析トラッカーも一切なし。.kecho ファイルで安全にバックアップできます。" }
+          ]
+        },
+        pricing: {
+          eyebrow: "シンプルな料金",
+          title: "まずは無料で体験、必要に応じて Kinecho Pro へ",
+          subtitle: "無料プランでも 1 冊の絵本を録音・ロック・再生まですべてお試しいただけます。",
+          free: {
+            badge: "無料プラン",
+            name: "はじめての声の絵本",
+            price: "¥0 / ずっと無料",
+            items: [
+              "自分の絵本 1 冊を完全保存 + 内蔵サンプル絵本",
+              "連続スキャン、90°回転、編集ロック、スリープタイマー",
+              "QRコード付きシェアカード無料作成（写真保存対応）",
+              "単冊 .kecho バックアップ & 30秒 SD 動画プレビュー"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 年額プランは7日間無料",
+            name: "無制限ファミリー本棚",
+            price: "¥4,500/年 または ¥750/月",
+            items: [
+              "冊数無制限で絵本を作成・インポート可能",
+              "同じ Apple ID 端末間の iCloud プライベート同期",
+              "時間無制限・透かしなしの 1080p HD 動画書き出し＆写真保存",
+              "一括バックアップ (.kecholibrary) & Apple ファミリー共有"
+            ]
+          },
+          footnotePrefix: "表示価格は参考です。実際の料金は App Store でご確認ください。Apple ID 設定からいつでも解約できます。",
+          terms: "Apple 標準利用規約"
+        },
+        scenarios: {
+          eyebrow: "家族の大切な時間",
+          title: "忙しさや距離をこえて寄り添う声",
+          items: [
+            { title: "パパの出張前に", desc: "お気に入りの絵本を録音しておけば、ビデオ通話のあと、寝る前もパパの声で安心できます。" },
+            { title: "ママがひと休みしたい夜", desc: "喉が痛い日や疲れた夜も、ロックした絵本を渡せばいつものやさしい声で物語が進みます。" },
+            { title: "遠くのおじいちゃん・おばあちゃん", desc: "懐かしい話し方やあだ名をそのまま残して、大切な思い出をずっと手元に。" }
+          ]
+        },
+        cta: {
+          title: "今夜、お子さまのための最初の1冊を",
+          desc: "成長して読み聞かせが終わる日が来ても、家族の声は宝物として残ります。",
+          btn: "App Store で無料ダウンロード"
+        },
+        footerCopy: "© 2026 Kinecho · ローカル優先の家族の声の絵本"
+      },
+      ko: {
+        htmlLang: "ko",
+        pageTitle: "Kinecho — 가족의 목소리로 남기는 그림책",
+        nav: ["홈", "지원", "개인정보처리방침"],
+        hero: {
+          eyebrow: "로컬 우선 · 가족 목소리 그림책",
+          title: "집에 있는 종이 그림책을 아이가 언제든 듣는 가족 목소리 동화로",
+          desc: "복잡한 장비가 필요 없습니다. 아이가 좋아하는 그림책을 한 장씩 찍고 엄마, 아빠, 할머니의 따뜻한 목소리를 담아 보세요. 멀리 떨어져 있어도 잠자리 동화는 늘 곁에 있습니다.",
+          download: "App Store에서 다운로드",
+          explore: "3단계 살펴보기",
+          note: "iPhone & iPad 네이티브 앱 · 내 그림책 1권 무료 완성",
+          trust: ["광고·계정 없음", "기본 기기 내 저장", "오작동 방지 잠금"]
+        },
+        player: {
+          title: "달님이 자고 싶대요",
+          subtitle: "샘플 엄마 목소리 · 아래 버튼을 눌러 들어보세요",
+          sampleTag: "실제 앱 샘플 재생",
+          single: "한 페이지",
+          continuous: "연속 재생",
+          play: "▶ 이 페이지 듣기",
+          pause: "⏸ 일시 정지",
+          error: "브라우저에서 오디오를 불러올 수 없습니다. iOS 앱에서 무료로 체험해 보세요.",
+          captions: [
+            "1페이지: 작은 토끼가 그림책을 펼치고 하품하는 달님에게 자장가를 불러줍니다.",
+            "2페이지: 밤 숲이 고요해지고 바람도 발걸음을 늦추어 이야기를 함께 듣습니다.",
+            "3페이지: 별빛이 반짝이며 엄마의 포근한 목소리를 구름 속에 담아둡니다.",
+            "4페이지: 달님이 이불을 덮고 곤히 잠들었어요. 다음 페이지나 연속 재생을 눌러보세요."
+          ]
+        },
+        steps: {
+          eyebrow: "간단한 3단계",
+          title: "몇 분 만에 종이 그림책이 우리 가족 오디오북으로",
+          subtitle: "기계 음성 대신 아이에게 가장 익숙한 말투와 다정한 호칭을 남기세요.",
+          items: [
+            { title: "페이지 연속 스캔·선택", desc: "자동 테두리 보정이 되는 연속 스캔과 앨범 일괄 선택을 지원하며 90° 회전도 간편합니다." },
+            { title: "페이지마다 목소리 녹음", desc: "「저장 후 다음 페이지 녹음」으로 끊김 없이 녹음하고 페이지별 상호작용 메모도 남기세요." },
+            { title: "편집 잠금 후 아이에게", desc: "완성된 책은 잠금 처리해 아이가 실수로 페이지를 지우거나 녹음을 덮어쓰지 못하게 보호합니다." }
+          ]
+        },
+        features: {
+          eyebrow: "부모와 아이를 위한 설계",
+          title: "만드는 과정은 간편하게, 듣는 시간은 안전하게",
+          items: [
+            { icon: "🔒", tint: "green", title: "아이 실수 방지 편집 잠금", desc: "완성한 책은 한 번에 잠글 수 있으며, 재편집 시 보호자 수학 확인이 필요하고 화면을 나가면 자동 재잠금됩니다." },
+            { icon: "🌙", tint: "indigo", title: "수면 타이머 & 백그라운드 재생", desc: "이 페이지 후 / 책 끝까지 / 10~45분 타이머와 드래그 가능한 미니 플레이어를 제공합니다." },
+            { icon: "📷", tint: "amber", title: "문서 스캔 & 확대·회전", desc: "기울어진 책을 반듯하게 스캔하고, 읽기 화면에서 두 손가락 확대 및 회전을 지원합니다." },
+            { icon: "☁️", tint: "indigo", title: "개인 iCloud 동기화", desc: "개인 Apple CloudKit 비공개 DB를 통해 같은 Apple ID의 iPhone과 iPad 간 안전하게 동기화합니다." },
+            { icon: "🎬", tint: "red", title: "무제한 HD 영상 & QR 카드", desc: "시간 제한 및 브랜드 워터마크 없는 1080p 영상과 QR 목소리 카드를 사진 보관함에 바로 저장합니다." },
+            { icon: "📦", tint: "green", title: "추적 제로 & .kecho 백업", desc: "회원가입, 광고, 분석 추적기가 전혀 없습니다. .kecho 파일로 언제든 백업·이전할 수 있습니다." }
+          ]
+        },
+        pricing: {
+          eyebrow: "투명한 요금제",
+          title: "무료로 먼저 만들어 보고 필요할 때 Kinecho Pro 업그레이드",
+          subtitle: "무료 버전에서도 내 가족 그림책 1권을 끝까지 제작·잠금·재생할 수 있습니다.",
+          free: {
+            badge: "무료 버전",
+            name: "첫 가족 그림책",
+            price: "₩0 / 평생 무료",
+            items: [
+              "내 가족 그림책 1권 완전 저장 + 기본 샘플 그림책",
+              "연속 스캔, 90° 회전, 편집 잠금 및 수면 타이머",
+              "QR 다운로드 링크 포함 목소리 카드 무료 저장",
+              "단일 책 .kecho 백업 내보내기 및 30초 SD 영상 미리보기"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 연간 7일 무료 체험",
+            name: "무제한 가족 서재",
+            price: "₩44,000/년 또는 ₩6,600/월",
+            items: [
+              "권수 제한 없이 가족 그림책 무제한 제작 및 가져오기",
+              "동일 Apple ID 기기 간 iCloud 비공개 동기화",
+              "시간 제한·워터마크 없는 1080p HD 전체 영상 내보내기 및 사진 저장",
+              "전체 서재 일괄 백업(.kecholibrary) 및 Apple 가족 공유 지원"
+            ]
+          },
+          footnotePrefix: "실제 결제 금액은 App Store 지역 설정에 따르며, Apple ID 설정에서 언제든 관리·해지할 수 있습니다.",
+          terms: "Apple 표준 이용 약관"
+        },
+        scenarios: {
+          eyebrow: "가족의 소중한 순간",
+          title: "바쁜 일상과 거리감을 넘어 이어지는 목소리",
+          items: [
+            { title: "아빠의 출장 전날 밤", desc: "출장 전에 아이가 요즘 빠져 있는 책을 녹음해 두면, 영상 통화 후에도 아빠 목소리가 함께합니다." },
+            { title: "엄마에게 휴식이 필요할 때", desc: "목이 아프거나 잠시 쉬고 싶을 때 편집 잠금이 켜진 책을 아이에게 안심하고 건네주세요." },
+            { title: "멀리 계신 조부모님", desc: "할머니·할아버지의 정겨운 목소리를 녹음해 카드나 영상, 파일로 오래오래 간직하세요." }
+          ]
+        },
+        cta: {
+          title: "오늘 밤, 아이를 위한 첫 목소리 책을 남겨보세요",
+          desc: "아이가 자라 스스로 책을 읽는 날이 와도 가족의 목소리는 소중한 추억으로 남습니다.",
+          btn: "App Store에서 무료 다운로드"
+        },
+        footerCopy: "© 2026 Kinecho · 로컬 우선 가족 목소리 그림책"
+      },
+      es: {
+        htmlLang: "es",
+        pageTitle: "Kinecho — Cuentos con la voz de tu familia",
+        nav: ["Inicio", "Soporte", "Privacidad"],
+        hero: {
+          eyebrow: "Local primero · Cuentos familiares",
+          title: "Convierte tus libros infantiles en cuentos con la voz real de la familia",
+          desc: "Sin equipos complejos. Escanea las páginas de sus libros favoritos y graba a mamá, papá o los abuelos página a página para que tu voz acompañe cada noche.",
+          download: "Descargar en App Store",
+          explore: "Cómo funciona",
+          note: "App nativa para iPhone e iPad · 1 libro personal completo gratis",
+          trust: ["Sin anuncios ni cuentas", "Guardado local", "Bloqueo infantil"]
+        },
+        player: {
+          title: "La luna quiere dormir",
+          subtitle: "Voz de muestra · Pulsa reproducir para escuchar",
+          sampleTag: "Ejemplo real de la app",
+          single: "Una página",
+          continuous: "Continuo",
+          play: "▶ Escuchar página",
+          pause: "⏸ Pausar",
+          error: "No se pudo cargar el audio en este navegador. Pruébalo gratis en iOS.",
+          captions: [
+            "Página 1: El conejito sostiene un libro y canta una nana suave para la luna somnolienta.",
+            "Página 2: El bosque nocturno guarda silencio mientras la brisa se detiene a escuchar.",
+            "Página 3: Las estrellas parpadean y guardan la voz cálida de mamá entre las nubes.",
+            "Página 4: La luna se arropa y duerme tranquila. Cambia de página o prueba el modo continuo."
+          ]
+        },
+        steps: {
+          eyebrow: "En 3 pasos",
+          title: "Tus libros de papel convertidos en recuerdos sonoros en minutos",
+          subtitle: "Conserva tu ritmo natural, apodos cariñosos y calidez en lugar de voces sintéticas.",
+          items: [
+            { title: "Escanea o elige páginas", desc: "Escáner multipágina con recorte automático, selección múltiple desde Fotos y rotación de 90°." },
+            { title: "Graba página a página", desc: "Usa «Guardar y grabar siguiente» para fluir sin pausas y añade notas de lectura." },
+            { title: "Bloquea para tu peque", desc: "Activa el bloqueo de edición para evitar borrados accidentales y usa el temporizador nocturno." }
+          ]
+        },
+        features: {
+          eyebrow: "Pensado para familias",
+          title: "Fácil de crear para padres, seguro para que escuchen los niños",
+          items: [
+            { icon: "🔒", tint: "green", title: "Bloqueo contra toques accidentales", desc: "Bloquea libros terminados en un toque. Editar después requiere verificación parental y se rebloquea solo." },
+            { icon: "🌙", tint: "indigo", title: "Temporizador y segundo plano", desc: "Detén la reproducción al terminar la página, el libro o tras 10–45 minutos." },
+            { icon: "📷", tint: "amber", title: "Escáner, rotación y zoom", desc: "Endereza páginas al escanear y haz zoom o gira ilustraciones libremente al leer." },
+            { icon: "☁️", tint: "indigo", title: "Sincronización privada en iCloud", desc: "Sincroniza libros, fotos y voces entre tu iPhone y iPad mediante tu CloudKit privado." },
+            { icon: "🎬", tint: "red", title: "Videos HD completos y tarjetas QR", desc: "Exporta videos 1080p sin marca de agua y sin límite de duración directo a Fotos." },
+            { icon: "📦", tint: "green", title: "Cero rastreo y copias .kecho", desc: "Sin registros, anuncios ni analíticas. Exporta archivos .kecho para respaldo local." }
+          ]
+        },
+        pricing: {
+          eyebrow: "Precios claros",
+          title: "Prueba gratis todo el flujo y mejora a Kinecho Pro cuando lo necesites",
+          subtitle: "Crea, bloquea y reproduce 1 cuento familiar completo gratis para siempre.",
+          free: {
+            badge: "Gratis",
+            name: "Tu primer cuento",
+            price: "0 € / Gratis",
+            items: [
+              "1 cuento personal completo + libro de ejemplo integrado",
+              "Escáner, rotación 90°, bloqueo de edición y temporizador",
+              "Tarjetas QR de logro gratuitas (guardables en Fotos)",
+              "Exportación individual .kecho y vista previa de video SD (30s)"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 7 días gratis en plan anual",
+            name: "Biblioteca familiar ilimitada",
+            price: "$29.99/año o $4.99/mes",
+            items: [
+              "Cuentos ilimitados creados o importados",
+              "Sincronización privada con iCloud entre tus dispositivos Apple",
+              "Videos completos en HD 1080p sin marca de agua ni límite de tiempo en Fotos",
+              "Copias por lotes (.kecholibrary) y En familia de Apple"
+            ]
+          },
+          footnotePrefix: "Los precios pueden variar según el país en App Store. Gestiona o cancela desde tu Apple ID.",
+          terms: "Términos estándar de Apple"
+        },
+        scenarios: {
+          eyebrow: "Momentos reales",
+          title: "Cerca aunque el día sea largo o estés de viaje",
+          items: [
+            { title: "Papá de viaje", desc: "Graba su cuento favorito antes de viajar para que tu voz siga ahí después de la videollamada." },
+            { title: "Descanso para mamá", desc: "Si tienes dolor de garganta o un día intenso, entrega el iPad bloqueado con total tranquilidad." },
+            { title: "Abuelos a distancia", desc: "Guarda su acento, sus apodos especiales y su cariño para toda la infancia." }
+          ]
+        },
+        cta: {
+          title: "Graba esta noche el primer cuento de tu peque",
+          desc: "Con los años crecerán, pero las voces de la familia seguirán aquí.",
+          btn: "Descargar Kinecho gratis"
+        },
+        footerCopy: "© 2026 Kinecho · Cuentos familiares con prioridad local"
+      },
+      fr: {
+        htmlLang: "fr",
+        pageTitle: "Kinecho — Livres du soir avec la voix des parents",
+        nav: ["Accueil", "Assistance", "Confidentialité"],
+        hero: {
+          eyebrow: "Local d’abord · Histoires familiales",
+          title: "Transformez vos livres papier en histoires du soir avec la vraie voix de la famille",
+          desc: "Aucun matériel complexe requis. Numérisez les pages de leurs albums préférés et enregistrez maman, papa ou les grands-parents page par page.",
+          download: "Télécharger sur l’App Store",
+          explore: "Voir les 3 étapes",
+          note: "App native iPhone & iPad · 1 livre personnel complet gratuit",
+          trust: ["Sans pub ni compte", "Stockage local", "Verrouillage enfant"]
+        },
+        player: {
+          title: "La Lune veut dormir",
+          subtitle: "Voix d’exemple · Touchez Lecture pour écouter",
+          sampleTag: "Exemple intégré réel",
+          single: "Page par page",
+          continuous: "Lecture continue",
+          play: "▶ Écouter cette page",
+          pause: "⏸ Pause",
+          error: "Impossible de charger l’audio dans ce navigateur. Essayez gratuitement sur iOS.",
+          captions: [
+            "Page 1 : Petit Lapin tient son album et chante une douce berceuse pour la lune endormie.",
+            "Page 2 : La forêt nocturne s’apaise et la brise ralentit pour écouter l’histoire.",
+            "Page 3 : Les étoiles scintillent et gardent la voix tendre des parents dans les nuages.",
+            "Page 4 : La lune borde sa couverture et s’endort. Tournez la page ou activez la lecture continue."
+          ]
+        },
+        steps: {
+          eyebrow: "En 3 étapes",
+          title: "Des albums papier transformés en souvenirs audio en quelques minutes",
+          subtitle: "Gardez vos intonations naturelles, petits surnoms et moments de tendresse.",
+          items: [
+            { title: "Numérisez ou importez", desc: "Scanner multi-pages avec recadrage automatique, sélection multiple et rotation à 90°." },
+            { title: "Enregistrez page par page", desc: "Enchaînez avec « Enregistrer et passer à la suite » et ajoutez vos notes de lecture." },
+            { title: "Verrouillez pour l’enfant", desc: "Empêchez les suppressions accidentelles grâce au verrouillage d’édition et au minuteur d’endormissement." }
+          ]
+        },
+        features: {
+          eyebrow: "Pensé pour les familles",
+          title: "Simple à créer pour les parents, sûr pour l’écoute des enfants",
+          items: [
+            { icon: "🔒", tint: "green", title: "Verrouillage anti-fausses manips", desc: "Verrouillez un livre terminé en un geste. Modifier ensuite exige une confirmation parentale avec reverrouillage automatique." },
+            { icon: "🌙", tint: "indigo", title: "Minuteur nuit & arrière-plan", desc: "Arrêt après la page, à la fin du livre ou après 10 à 45 minutes, avec lecteur flottant." },
+            { icon: "📷", tint: "amber", title: "Scanner, rotation & zoom", desc: "Redressez les pages inclinées et zoomez librement dans le lecteur." },
+            { icon: "☁️", tint: "indigo", title: "Synchro iCloud privée", desc: "Synchronisez vos livres entre iPhone et iPad via votre base CloudKit privée." },
+            { icon: "🎬", tint: "red", title: "Vidéos HD complètes & cartes QR", desc: "Exportez des vidéos 1080p sans filigrane et sans limite de durée directement dans Photos." },
+            { icon: "📦", tint: "green", title: "Zéro traçage & sauvegardes .kecho", desc: "Aucun compte, aucune publicité, aucune analyse. Exportez vos livres au format .kecho." }
+          ]
+        },
+        pricing: {
+          eyebrow: "Tarifs transparents",
+          title: "Testez tout gratuitement, passez à Kinecho Pro selon vos besoins",
+          subtitle: "Créez, verrouillez et écoutez 1 livre familial complet gratuitement, pour toujours.",
+          free: {
+            badge: "Gratuit",
+            name: "Premier livre familial",
+            price: "0 € / Gratuit",
+            items: [
+              "1 livre vocal personnel complet + livre d’exemple",
+              "Scanner, rotation 90°, verrouillage et minuteur nuit",
+              "Cartes souvenirs avec QR code gratuites (sauvegarde Photos)",
+              "Export individuel .kecho et aperçu vidéo SD de 30 s"
+            ]
+          },
+          pro: {
+            badge: "Kinecho Pro · 7 jours d’essai annuel",
+            name: "Bibliothèque illimitée",
+            price: "$29.99/an ou $4.99/mois",
+            items: [
+              "Création et import illimités de livres vocaux familiaux",
+              "Synchronisation iCloud privée entre vos appareils Apple",
+              "Vidéos complètes HD 1080p sans filigrane ni limite de durée vers Photos",
+              "Sauvegarde groupée (.kecholibrary) et Partage familial Apple"
+            ]
+          },
+          footnotePrefix: "Les tarifs peuvent varier selon le pays sur l’App Store. Gérez ou annulez depuis vos réglages Apple ID.",
+          terms: "Conditions d’utilisation Apple"
+        },
+        scenarios: {
+          eyebrow: "Moments de famille",
+          title: "Rester proche malgré la distance ou les journées chargées",
+          items: [
+            { title: "Papa en déplacement", desc: "Enregistrez son livre préféré avant de partir pour rester présent au coucher après l’appel vidéo." },
+            { title: "Une pause pour maman", desc: "En cas de fatigue ou d’extinction de voix, confiez l’iPad verrouillé en toute sérénité." },
+            { title: "Grands-parents éloignés", desc: "Préservez leurs histoires, expressions et tendresse pour toute l’enfance." }
+          ]
+        },
+        cta: {
+          title: "Enregistrez sa première histoire ce soir",
+          desc: "Les enfants grandissent vite, mais les voix de la famille restent précieuses.",
+          btn: "Télécharger Kinecho gratuitement"
+        },
+        footerCopy: "© 2026 Kinecho · Livres vocaux familiaux locaux d’abord"
+      }
+    };
 
-  document.getElementById("c1").innerText = t.cards[0];
-  document.getElementById("c2").innerText = t.cards[1];
-  document.getElementById("c3").innerText = t.cards[2];
+    const state = {
+      lang: "zh-Hans",
+      pageIndex: 0,
+      continuous: false,
+      isPlaying: false
+    };
 
-  document.getElementById("btn").innerText = t.btn;
-  document.getElementById("btn").href = APP_STORE;
+    const audioEl = document.getElementById("sampleAudio");
+    const pageImageEl = document.getElementById("pageImage");
+    const artWrapEl = document.getElementById("artWrap");
+    const waveformEl = document.getElementById("waveform");
+    const progressFillEl = document.getElementById("progressFill");
+    const progressTrackEl = document.getElementById("progressTrack");
+    const timeLabelEl = document.getElementById("timeLabel");
+    const audioStatusMsgEl = document.getElementById("audioStatusMsg");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const modeSingleBtn = document.getElementById("modeSingleBtn");
+    const modeContinuousBtn = document.getElementById("modeContinuousBtn");
+    const pageDotsEl = document.getElementById("pageDots");
 
-  document.getElementById("footer").innerText = t.footer;
+    function detectLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get("lang");
+      if (queryLang && i18n[queryLang]) return queryLang;
+      const stored = localStorage.getItem("kinecho_lang");
+      if (stored && i18n[stored]) return stored;
+      const raw = (navigator.language || "en").toLowerCase();
+      if (raw.includes("hant") || raw.startsWith("zh-tw") || raw.startsWith("zh-hk") || raw.startsWith("zh-mo")) return "zh-TW";
+      if (raw.startsWith("zh")) return "zh-Hans";
+      if (raw.startsWith("ja")) return "ja";
+      if (raw.startsWith("ko")) return "ko";
+      if (raw.startsWith("es")) return "es";
+      if (raw.startsWith("fr")) return "fr";
+      return "en";
+    }
 
-  document.getElementById("langSelect").value = lang;
-}
+    function formatSeconds(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return mins + ":" + String(secs).padStart(2, "0");
+    }
 
-/* =========================
-   init
-========================= */
-let lang = localStorage.getItem("kinecho_lang") || detectLang();
+    function currentAudioTrack() {
+      const useZh = state.lang === "zh-Hans" || state.lang === "zh-TW";
+      const tracks = useZh ? SAMPLE_ASSETS.audioZh : SAMPLE_ASSETS.audioEn;
+      return tracks[state.pageIndex];
+    }
 
-render(lang);
+    function updatePlayingVisuals() {
+      const t = i18n[state.lang] || i18n.en;
+      playPauseBtn.textContent = state.isPlaying ? t.player.pause : t.player.play;
+      waveformEl.classList.toggle("is-playing", state.isPlaying);
+      artWrapEl.classList.toggle("is-playing", state.isPlaying);
+    }
 
-/* save language */
-function setLang(l) {
-  lang = l;
-  localStorage.setItem("kinecho_lang", l);
-  render(l);
-}
+    function loadPageMedia(autoplay) {
+      const t = i18n[state.lang] || i18n.en;
+      const track = currentAudioTrack();
+      pageImageEl.src = SAMPLE_ASSETS.images[state.pageIndex];
+      document.getElementById("pageIndicator").textContent = (state.pageIndex + 1) + " / 4";
+      document.getElementById("pageCaption").textContent = t.player.captions[state.pageIndex];
+      prevPageBtn.disabled = state.pageIndex === 0;
+      nextPageBtn.disabled = state.pageIndex >= 3;
+      audioStatusMsgEl.textContent = "";
 
-/* switch */
-document.getElementById("langSelect").addEventListener("change", (e) => {
-  setLang(e.target.value);
-});
+      if (audioEl.getAttribute("data-src") !== track.src) {
+        audioEl.pause();
+        audioEl.src = track.src;
+        audioEl.setAttribute("data-src", track.src);
+        progressFillEl.style.width = "0%";
+        progressTrackEl.setAttribute("aria-valuenow", "0");
+      }
 
-</script>
+      const knownDuration = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : track.duration;
+      timeLabelEl.textContent = formatSeconds(audioEl.currentTime || 0) + " / " + formatSeconds(knownDuration);
 
+      Array.from(pageDotsEl.children).forEach((dot, idx) => {
+        dot.classList.toggle("is-active", idx === state.pageIndex);
+      });
+
+      if (autoplay) {
+        audioEl.play().then(() => {
+          state.isPlaying = true;
+          updatePlayingVisuals();
+        }).catch(() => {
+          state.isPlaying = false;
+          audioStatusMsgEl.textContent = t.player.error;
+          updatePlayingVisuals();
+        });
+      } else {
+        state.isPlaying = false;
+        updatePlayingVisuals();
+      }
+    }
+
+    function renderStepCards(items) {
+      const grid = document.getElementById("stepsGrid");
+      grid.innerHTML = "";
+      items.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const num = document.createElement("div");
+        num.className = "step-num";
+        num.textContent = String(idx + 1);
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title;
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+        card.appendChild(num);
+        card.appendChild(title);
+        card.appendChild(desc);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFeatureCards(items) {
+      const grid = document.getElementById("featuresGrid");
+      grid.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const chip = document.createElement("div");
+        chip.className = "icon-chip icon-chip--" + item.tint;
+        chip.textContent = item.icon;
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title;
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+        card.appendChild(chip);
+        card.appendChild(title);
+        card.appendChild(desc);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderPricing(p) {
+      const grid = document.getElementById("pricingGrid");
+      grid.innerHTML = "";
+      [
+        { plan: p.free, isPro: false },
+        { plan: p.pro, isPro: true }
+      ].forEach(({ plan, isPro }) => {
+        const card = document.createElement("article");
+        card.className = isPro ? "card pricing-card pricing-card--pro" : "card pricing-card";
+        const badge = document.createElement("span");
+        badge.className = "plan-badge";
+        badge.textContent = plan.badge;
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = plan.name;
+        const price = document.createElement("p");
+        price.className = "plan-price";
+        price.textContent = plan.price;
+        const ul = document.createElement("ul");
+        ul.className = "plan-list";
+        plan.items.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        card.appendChild(badge);
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(ul);
+        grid.appendChild(card);
+      });
+
+      const foot = document.getElementById("pricingFootnote");
+      foot.innerHTML = "";
+      foot.appendChild(document.createTextNode(p.footnotePrefix + " "));
+      const eula = document.createElement("a");
+      eula.href = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+      eula.target = "_blank";
+      eula.rel = "noopener noreferrer";
+      eula.textContent = p.terms;
+      foot.appendChild(eula);
+    }
+
+    function renderScenarios(items) {
+      const grid = document.getElementById("scenariosGrid");
+      grid.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title;
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.desc;
+        card.appendChild(title);
+        card.appendChild(desc);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLanguage(lang) {
+      state.lang = i18n[lang] ? lang : "en";
+      const t = i18n[state.lang];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("langSelect").value = state.lang;
+
+      document.getElementById("navHome").textContent = t.nav[0];
+      document.getElementById("navSupport").textContent = t.nav[1];
+      document.getElementById("navPrivacy").textContent = t.nav[2];
+      document.getElementById("footHome").textContent = t.nav[0];
+      document.getElementById("footSupport").textContent = t.nav[1];
+      document.getElementById("footPrivacy").textContent = t.nav[2];
+
+      document.getElementById("heroEyebrow").textContent = t.hero.eyebrow;
+      document.getElementById("heroTitle").textContent = t.hero.title;
+      document.getElementById("heroDesc").textContent = t.hero.desc;
+      document.getElementById("heroDownloadBtn").textContent = t.hero.download;
+      document.getElementById("heroDownloadBtn").href = APP_STORE_URL;
+      document.getElementById("heroExploreBtn").textContent = t.hero.explore;
+      document.getElementById("heroNote").textContent = t.hero.note;
+
+      const trustRow = document.getElementById("trustRow");
+      trustRow.innerHTML = "";
+      t.hero.trust.forEach((txt) => {
+        const pill = document.createElement("span");
+        pill.className = "trust-pill";
+        pill.textContent = "✓ " + txt;
+        trustRow.appendChild(pill);
+      });
+
+      document.getElementById("bookTitle").textContent = t.player.title;
+      document.getElementById("bookSubtitle").textContent = t.player.subtitle;
+      document.getElementById("sampleTag").textContent = t.player.sampleTag;
+      modeSingleBtn.textContent = t.player.single;
+      modeContinuousBtn.textContent = t.player.continuous;
+
+      document.getElementById("stepsEyebrow").textContent = t.steps.eyebrow;
+      document.getElementById("stepsTitle").textContent = t.steps.title;
+      document.getElementById("stepsSubtitle").textContent = t.steps.subtitle;
+      renderStepCards(t.steps.items);
+
+      document.getElementById("featuresEyebrow").textContent = t.features.eyebrow;
+      document.getElementById("featuresTitle").textContent = t.features.title;
+      renderFeatureCards(t.features.items);
+
+      document.getElementById("pricingEyebrow").textContent = t.pricing.eyebrow;
+      document.getElementById("pricingTitle").textContent = t.pricing.title;
+      document.getElementById("pricingSubtitle").textContent = t.pricing.subtitle;
+      renderPricing(t.pricing);
+
+      document.getElementById("scenariosEyebrow").textContent = t.scenarios.eyebrow;
+      document.getElementById("scenariosTitle").textContent = t.scenarios.title;
+      renderScenarios(t.scenarios.items);
+
+      document.getElementById("ctaTitle").textContent = t.cta.title;
+      document.getElementById("ctaDesc").textContent = t.cta.desc;
+      document.getElementById("ctaBtn").textContent = t.cta.btn;
+      document.getElementById("ctaBtn").href = APP_STORE_URL;
+      document.getElementById("footCopy").textContent = t.footerCopy;
+
+      loadPageMedia(false);
+    }
+
+    // Build page dots
+    for (let i = 0; i < 4; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "page-dot" + (i === 0 ? " is-active" : "");
+      dot.setAttribute("aria-label", "Page " + (i + 1));
+      dot.addEventListener("click", () => {
+        state.pageIndex = i;
+        loadPageMedia(state.isPlaying);
+      });
+      pageDotsEl.appendChild(dot);
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      const t = i18n[state.lang] || i18n.en;
+      if (state.isPlaying) {
+        audioEl.pause();
+        state.isPlaying = false;
+        updatePlayingVisuals();
+      } else {
+        audioStatusMsgEl.textContent = "";
+        audioEl.play().then(() => {
+          state.isPlaying = true;
+          updatePlayingVisuals();
+        }).catch(() => {
+          state.isPlaying = false;
+          audioStatusMsgEl.textContent = t.player.error;
+          updatePlayingVisuals();
+        });
+      }
+    });
+
+    prevPageBtn.addEventListener("click", () => {
+      if (state.pageIndex > 0) {
+        state.pageIndex -= 1;
+        loadPageMedia(state.isPlaying);
+      }
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      if (state.pageIndex < 3) {
+        state.pageIndex += 1;
+        loadPageMedia(state.isPlaying);
+      }
+    });
+
+    modeSingleBtn.addEventListener("click", () => {
+      state.continuous = false;
+      modeSingleBtn.classList.add("is-active");
+      modeContinuousBtn.classList.remove("is-active");
+    });
+
+    modeContinuousBtn.addEventListener("click", () => {
+      state.continuous = true;
+      modeContinuousBtn.classList.add("is-active");
+      modeSingleBtn.classList.remove("is-active");
+    });
+
+    progressTrackEl.addEventListener("click", (e) => {
+      const rect = progressTrackEl.getBoundingClientRect();
+      const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      const track = currentAudioTrack();
+      const duration = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : track.duration;
+      audioEl.currentTime = duration * ratio;
+    });
+
+    audioEl.addEventListener("timeupdate", () => {
+      const track = currentAudioTrack();
+      const duration = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : track.duration;
+      const pct = duration > 0 ? Math.min((audioEl.currentTime / duration) * 100, 100) : 0;
+      progressFillEl.style.width = pct + "%";
+      progressTrackEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+      timeLabelEl.textContent = formatSeconds(audioEl.currentTime) + " / " + formatSeconds(duration);
+    });
+
+    audioEl.addEventListener("ended", () => {
+      if (state.continuous && state.pageIndex < 3) {
+        state.pageIndex += 1;
+        loadPageMedia(true);
+      } else {
+        state.isPlaying = false;
+        progressFillEl.style.width = "0%";
+        audioEl.currentTime = 0;
+        updatePlayingVisuals();
+      }
+    });
+
+    audioEl.addEventListener("error", () => {
+      const t = i18n[state.lang] || i18n.en;
+      state.isPlaying = false;
+      audioStatusMsgEl.textContent = t.player.error;
+      updatePlayingVisuals();
+    });
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const selected = e.target.value;
+      localStorage.setItem("kinecho_lang", selected);
+      renderLanguage(selected);
+    });
+
+    renderLanguage(detectLang());
+  </script>
 </body>
 </html>

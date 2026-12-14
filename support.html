@@ -1,21 +1,470 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinecho - Support & Feedback</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 600px; margin: 40px auto; padding: 0 20px; color: #333; }
-        h1 { color: #ff6b6b; }
-        .btn { display: inline-block; background: #ff6b6b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; margin-top: 20px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinecho — 技术支持与常见问题 / Support</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <h1>Contact Kinecho Support</h1>
-    <p>Thank you for using Kinecho - Family Voice Library. We are dedicated to providing the best bedtime storytelling experience for your family.</p>
-    <p>If you have any questions, feedback, or need help with recording and organizing your storybooks, please feel free to reach out to us directly.</p>
-    <p><strong>Email Support:</strong> <a href="mailto:lovework.x@outlook.com">lovework.x@outlook.com</a></p>
-    <p>We usually respond to all family inquiries within 24-48 hours.</p>
-    <a href="mailto:lovework.x@outlook.com" class="btn">Email Us Now</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon.png" alt="Kinecho" width="32" height="32" />
+        <span>Kinecho</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" id="navHome">首页</a>
+        <a href="support.html" class="nav-link is-active" id="navSupport">技术支持</a>
+        <a href="privacy.html" class="nav-link" id="navPrivacy">隐私政策</a>
+        <div class="lang-pill">
+          <span aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Language">
+            <option value="zh-Hans">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <section class="doc-hero">
+      <span class="eyebrow" id="supEyebrow">帮助中心</span>
+      <h1 id="supTitle">Kinecho 技术支持与反馈</h1>
+      <div class="doc-meta" id="supMeta">通常在 24–48 小时内通过邮件回复家庭用户的每一条咨询</div>
+      <p class="doc-lead" id="supLead"></p>
+      <div class="contact-actions">
+        <a href="mailto:lovework.x@outlook.com?subject=Kinecho%20Support" class="btn-primary" id="emailBtn">发送支持邮件</a>
+        <a href="https://apps.apple.com/account/subscriptions" class="btn-secondary" id="manageSubBtn" target="_blank" rel="noopener noreferrer">管理 Apple ID 订阅</a>
+        <a href="https://apps.apple.com/app/id6784171086" class="btn-secondary" id="storeBtn" target="_blank" rel="noopener noreferrer">App Store 页面</a>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 24px;">
+      <h2 style="font-size: 20px; margin: 0 0 14px;" id="faqTitle">常见问题（FAQ）</h2>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <section class="doc-card">
+      <h2 id="checklistTitle">发送问题反馈时建议附带</h2>
+      <p id="checklistLead"></p>
+      <ul id="checklistItems"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html" id="footHome">首页</a>
+      <a href="support.html" id="footSupport">技术支持</a>
+      <a href="privacy.html" id="footPrivacy">隐私政策</a>
+      <a href="mailto:lovework.x@outlook.com">lovework.x@outlook.com</a>
+    </div>
+    <div id="footCopy">© 2026 Kinecho · Local-first family voice storybooks</div>
+  </footer>
+
+  <script>
+    const i18n = {
+      "zh-Hans": {
+        htmlLang: "zh-Hans",
+        pageTitle: "Kinecho — 技术支持与常见问题",
+        nav: ["首页", "技术支持", "隐私政策"],
+        eyebrow: "帮助中心",
+        title: "Kinecho 技术支持与反馈",
+        meta: "支持邮箱：lovework.x@outlook.com · 通常 24–48 小时内回复",
+        lead: "无论是拍摄绘本、录制家人声音、开启 iCloud 多设备同步、订阅管理还是遇到异常闪退，我们都很乐意协助你解决。",
+        emailBtn: "发送支持邮件",
+        manageSubBtn: "管理 Apple ID 订阅",
+        storeBtn: "App Store 页面",
+        faqTitle: "常见问题（FAQ）",
+        faqs: [
+          {
+            q: "1. 如何快速制作第一本声音绘本？",
+            a: "打开 Kinecho 点击「拍下第一页」或书架新建绘本 → 选择「连拍扫描多页」（自动裁边拉直）或「从相册批量选择」一次添加多页 → 点开第 1 页即可录音；录完可直接使用「保存并录下一页」连续完成整本绘本。如果照片方向不对，编辑页和预览大图里都可以左右旋转 90° 保存。"
+          },
+          {
+            q: "2. 绘本「编辑锁」怎么用？如何防止孩子乱点删掉录音？",
+            a: "当绘本全部页面录好音后，详情页会出现「完成制作并锁定编辑」按钮（或右上角 ... 菜单中手动锁定）。锁定后，隐藏删页/插页/重排入口，孩子点击列表里的任意一页会直接进入播放阅读页而不会进录音界面。需要修改时点击「解锁编辑」通过家长算式验证即可临时解锁，退出本页或 App 切到后台会自动恢复锁定。"
+          },
+          {
+            q: "3. 为什么开启 Pro 后，在 iPhone 的「文件」App 或 iCloud 云盘里看不到书？",
+            a: "Kinecho 使用的是 Apple CloudKit 私有数据库，不会在「文件 / iCloud Drive」里生成文件夹。只要你在「设置 > iCloud 同步」打开了「iCloud 自动同步」，且另一台登录相同 Apple ID 的 iPhone / iPad 安装了 Kinecho 并打开同期开关，自建绘本就会自动同步过去。注意：示例绘本（《月亮想睡觉》）不参与 iCloud 上传。"
+          },
+          {
+            q: "4. Kinecho Pro 免费试用、取消订阅、家人共享与老用户权益说明",
+            a: "年度订阅包含 7 天免费试用，试用期内可在「系统设置 > Apple ID > 订阅」随时取消且不扣费；订阅支持开启 Apple 家人共享（同一家庭群组最多 6 人共享 Pro 会员资格）。如果您是 v1.2 早期购买过永久买断的老用户，点击「恢复购买」即可继续享有永久解锁本地不限本数与高清视频权限。"
+          },
+          {
+            q: "5. 怎么把做好的绘本导出成视频或卡片，保存到系统相册？",
+            a: "进入绘本详情页或阅读页点击右上角分享图标：可免费生成「分享卡片」（含下载二维码）与 30 秒标清预览视频；订阅 Pro 后可导出 1080P 高清无品牌水印的完整绘本视频，不限时长。卡片和视频均支持在面板中或「视频生成任务」列表里一键「保存到相册」。"
+          },
+          {
+            q: "6. 如何单独备份或转移给使用其他 Apple ID 的家人？",
+            a: "在绘本详情页右上角 ... 菜单选择「导出」可生成单本 .kecho 备份文件，通过微信或 AirDrop 发给家人，对方点击「在 Kinecho 中打开」或从首页「导入家庭故事」即可还原图片、录音与备注。Kinecho Pro 还支持在首页菜单一次性「批量导出故事」(.kecholibrary)。"
+          },
+          {
+            q: "7. 示例绘本为什么不能编辑？删除了还能找回吗？",
+            a: "内置示例绘本（《月亮想睡觉》）仅用于试听体验，不支持修改、重录或导出，也不占用 1 本免费自建额度。您可以随时在详情页右上角 ... 菜单中删除它；日后若想重新试听，只需前往「设置 > 恢复示例绘本」即可。"
+          }
+        ],
+        checklistTitle: "联系支持时建议随信附上",
+        checklistLead: "为了更快帮您排查问题，发邮件到 lovework.x@outlook.com 时建议简单写明：",
+        checklist: [
+          "设备型号与系统版本（例如 iPhone 15 Pro / iOS 18.2）",
+          "Kinecho 当前版本号（可在「设置 > 关于」底部查看）",
+          "遇到的现象截图，或出现同步问题时设置页显示的错误提示文案"
+        ],
+        footerCopy: "© 2026 Kinecho · 本地优先的家庭声音绘本"
+      },
+      "zh-TW": {
+        htmlLang: "zh-Hant",
+        pageTitle: "Kinecho — 技術支援與常見問題",
+        nav: ["首頁", "技術支援", "隱私政策"],
+        eyebrow: "幫助中心",
+        title: "Kinecho 技術支援與回饋",
+        meta: "支援信箱：lovework.x@outlook.com · 通常於 24–48 小時內回覆",
+        lead: "無論是拍攝繪本、錄製家人聲音、開啟 iCloud 多裝置同步、訂閱管理或遇到異常狀況，都歡迎隨時來信聯絡我們。",
+        emailBtn: "發送支援郵件",
+        manageSubBtn: "管理 Apple ID 訂閱",
+        storeBtn: "App Store 頁面",
+        faqTitle: "常見問題（FAQ）",
+        faqs: [
+          {
+            q: "1. 如何快速製作第一本聲音繪本？",
+            a: "打開 Kinecho 建立繪本後，可使用「連拍掃描多頁」或「從相簿批次選擇」加入頁面，點擊第 1 頁即可開始錄音並使用「儲存並錄下一頁」連續完成。編輯頁也支援左右旋轉 90° 儲存。"
+          },
+          {
+            q: "2. 繪本「編輯鎖」怎麼防止孩子誤觸？",
+            a: "全部頁面錄完音後，詳情頁會顯示「完成製作並鎖定編輯」。鎖定後會隱藏刪除、插頁與排序入口，孩子點擊頁面只會直接播放；家長再次編輯須通過算式驗證並會在離開後自動重新鎖定。"
+          },
+          {
+            q: "3. 為什麼在「檔案」App 看不到 iCloud 同步的繪本？",
+            a: "Kinecho 採用 Apple CloudKit 私有資料庫而非 iCloud Drive 資料夾。只要於「設定 > iCloud 同步」開啟開關，同一 Apple ID 的其他 iPhone / iPad 安裝 Kinecho 後便會自動同步自建繪本（示例繪本不上傳）。"
+          },
+          {
+            q: "4. Kinecho Pro 免費試用、取消訂閱與老用戶權益",
+            a: "年度訂閱附帶 7 天免費試用，可隨時於 iOS「設定 > Apple ID > 訂閱」取消。早期買斷老用戶點「恢復購買」即可保留原有永久權益。"
+          },
+          {
+            q: "5. 如何匯出完整影片或卡片到系統相簿？",
+            a: "在詳情頁或閱讀頁點擊分享按鈕，即可免費產生帶 QR Code 的聲音卡片與 30 秒標清影片；訂閱 Pro 可匯出不限時長 1080P 無浮水印完整影片，並一鍵儲存至系統相簿。"
+          },
+          {
+            q: "6. 如何備份或傳給不同 Apple ID 的家人？",
+            a: "在繪本詳情頁選單點「匯出」可產生 .kecho 檔案傳給家人匯入；Pro 亦支援首頁「批次匯出故事」（.kecholibrary）。"
+          },
+          {
+            q: "7. 示例繪本可以刪除或復原嗎？",
+            a: "示例繪本僅供試聽，不可編輯或匯出，可隨時於選單刪除；之後可至「設定 > 恢復示例繪本」找回。"
+          }
+        ],
+        checklistTitle: "來信回饋時建議附上",
+        checklistLead: "寄信至 lovework.x@outlook.com 時，附上以下資訊可加速排查：",
+        checklist: [
+          "裝置型號與 iOS 系統版本",
+          "Kinecho App 版本號（於「設定 > 關於」查看）",
+          "問題畫面截圖或同步失敗時的提示文字"
+        ],
+        footerCopy: "© 2026 Kinecho · 本機優先的家庭聲音繪本"
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "Kinecho — Support & FAQ",
+        nav: ["Home", "Support", "Privacy"],
+        eyebrow: "Help Center",
+        title: "Kinecho Support & Feedback",
+        meta: "Email: lovework.x@outlook.com · Typically replies within 24–48 hours",
+        lead: "Need help scanning storybooks, recording voices, setting up iCloud sync, or managing Kinecho Pro? Browse the answers below or email us anytime.",
+        emailBtn: "Email Support",
+        manageSubBtn: "Manage Apple Subscriptions",
+        storeBtn: "View on App Store",
+        faqTitle: "Frequently Asked Questions",
+        faqs: [
+          {
+            q: "1. How do I create my first family voice book quickly?",
+            a: "Create a book, then choose \"Multi-Page Scan\" (with automatic edge straightening) or \"Batch Pick from Photos\" to import all pages at once. Tap Page 1 to record and tap \"Save & Record Next Page\" to flow through the book. You can also rotate photos 90° left/right anytime."
+          },
+          {
+            q: "2. How does the per-book Editing Lock protect against accidental child taps?",
+            a: "Once all pages have recordings, tap \"Finish & Lock Editing\" in book details (or use the ... menu anytime). While locked, delete/reorder/recording controls are hidden and tapping any page plays it directly in the Reader. Re-editing requires passing a Parent Gate and automatically relocks when you leave the book or background the app."
+          },
+          {
+            q: "3. Why don’t my synced books appear inside the Apple Files / iCloud Drive app?",
+            a: "Kinecho syncs via Apple’s CloudKit Private Database rather than an exposed Files folder. Turn on \"iCloud Auto Sync\" in Settings on your iPhone and iPad signed into the same Apple ID, and your custom books will sync automatically. Note: the built-in sample book is excluded from iCloud sync."
+          },
+          {
+            q: "4. How do the 7-day free trial, cancellation, Family Sharing, and legacy purchases work?",
+            a: "The yearly Kinecho Pro plan includes a 7-day free trial; you can cancel anytime in iOS Settings > Apple ID > Subscriptions at least 24 hours before renewal. Pro subscriptions support Apple Family Sharing when enabled on your Apple ID. Legacy v1.2 lifetime buyers retain permanent access via \"Restore Purchases\"."
+          },
+          {
+            q: "5. How do I export full story videos or QR cards to Photos?",
+            a: "Tap the Share icon on any user storybook. Voice milestone QR cards are free and can be shared or saved straight to Photos. Free users can preview 30s SD videos, while Kinecho Pro unlocks unlimited-length 1080p HD videos without brand watermarks—and both can be saved to Photos from the composer or Video Tasks list."
+          },
+          {
+            q: "6. How can I back up or transfer a book to another Apple ID?",
+            a: "Use ... > Export on a book to generate a portable .kecho archive and send it via AirDrop or messaging apps. On the receiving device, open the file in Kinecho or use Library > Import Family Story. Kinecho Pro also supports batch library export (.kecholibrary)."
+          },
+          {
+            q: "7. Can I delete or restore the built-in sample book?",
+            a: "Yes. The sample book is read-only and non-exportable, and it does not count toward your 1-book free limit. You can delete it from its ... menu anytime, and restore it later from Settings > Restore Sample Book."
+          }
+        ],
+        checklistTitle: "Helpful Info to Include in Your Email",
+        checklistLead: "When writing to lovework.x@outlook.com, sharing these details helps us help you faster:",
+        checklist: [
+          "Device model and iOS/iPadOS version (e.g., iPhone 15 Pro, iOS 18.2)",
+          "Kinecho version number (shown in Settings > About)",
+          "Screenshots or the exact status message if an iCloud sync or video export error occurs"
+        ],
+        footerCopy: "© 2026 Kinecho · Local-first family voice storybooks"
+      },
+      ja: {
+        htmlLang: "ja",
+        pageTitle: "Kinecho — サポート＆よくある質問",
+        nav: ["ホーム", "サポート", "プライバシー"],
+        eyebrow: "ヘルプセンター",
+        title: "Kinecho サポートとお問い合わせ",
+        meta: "サポートメール：lovework.x@outlook.com · 通常24〜48時間以内に返信します",
+        lead: "絵本の撮影・録音、iCloud 同期、Kinecho Pro のご契約や不具合についてお困りの際は、以下のFAQをご確認いただくかメールでお問い合わせください。",
+        emailBtn: "サポートにメールする",
+        manageSubBtn: "Apple ID サブスクリプション管理",
+        storeBtn: "App Store を開く",
+        faqTitle: "よくある質問（FAQ）",
+        faqs: [
+          {
+            q: "1. 最初の絵本をすばやく作るには？",
+            a: "「連続スキャン」または「写真から一括選択」でページを取り込み、録音画面の「保存して次のページを録音」を使うとテンポよく収録できます。画像の90°回転保存にも対応しています。"
+          },
+          {
+            q: "2. 編集ロック機能はどのように動作しますか？",
+            a: "全ページの録音が完了すると「作成完了して編集をロック」ボタンが表示されます。ロック中はお子さまがページをタップしても直接再生画面が開き、誤って録音やページが削除されるのを防ぎます。解除には保護者向けの計算確認が必要で、画面を離れると自動再ロックされます。"
+          },
+          {
+            q: "3. iCloud 同期を有効にしたのに「ファイル」アプリに表示されません。",
+            a: "Kinecho は iCloud Drive ではなく Apple CloudKit プライベートデータベースを使用します。同じ Apple ID でログインした iPhone / iPad の両方で「設定 > iCloud 同期」をオンにすると、ご自身の絵本が自動同期されます（サンプル絵本は同期対象外です）。"
+          },
+          {
+            q: "4. Kinecho Pro の無料体験・解約・従来版買い切りユーザーについて",
+            a: "年額プランには7日間の無料トライアルがあり、いつでも iOS 設定 ＞ Apple ID ＞ サブスクリプションから解約できます。旧バージョンの買い切り購入者様は「購入を復元」で従来どおり永続特典をご利用いただけます。"
+          },
+          {
+            q: "5. 動画やシェアカードを写真アプリに保存できますか？",
+            a: "はい。QRコード付きシェアカードと Pro の時間無制限 1080p HD 動画（透かしなし）は、作成画面や「動画タスク一覧」からワンタップで「写真に保存」できます。"
+          }
+        ],
+        checklistTitle: "お問い合わせの際にご記載いただきたい内容",
+        checklistLead: "lovework.x@outlook.com 宛てにお送りいただく際、以下をお知らせください：",
+        checklist: [
+          "ご利用端末と iOS / iPadOS バージョン",
+          "Kinecho のアプリバージョン（設定 ＞ アプリについて）",
+          "状況のスクリーンショットやエラー表示内容"
+        ],
+        footerCopy: "© 2026 Kinecho · ローカル優先の家族の声の絵本"
+      },
+      ko: {
+        htmlLang: "ko",
+        pageTitle: "Kinecho — 지원 및 자주 묻는 질문",
+        nav: ["홈", "지원", "개인정보처리방침"],
+        eyebrow: "도움말 센터",
+        title: "Kinecho 지원 및 문의",
+        meta: "이메일: lovework.x@outlook.com · 보통 24~48시간 내에 답변드립니다",
+        lead: "그림책 스캔, 목소리 녹음, iCloud 동기화, Kinecho Pro 구독 관리에 도움이 필요하시면 아래 FAQ를 확인하거나 메일로 문의해 주세요.",
+        emailBtn: "지원 이메일 보내기",
+        manageSubBtn: "Apple ID 구독 관리",
+        storeBtn: "App Store 보기",
+        faqTitle: "자주 묻는 질문(FAQ)",
+        faqs: [
+          {
+            q: "1. 첫 번째 목소리 그림책을 빠르게 만드는 방법은?",
+            a: "책을 만든 뒤 「연속 스캔」이나 「앨범에서 일괄 선택」으로 페이지를 한 번에 추가하고, 녹음 화면의 「저장 후 다음 페이지 녹음」을 이용하세요. 90° 회전 저장도 지원합니다."
+          },
+          {
+            q: "2. 편집 잠금은 아이의 실수를 어떻게 막아주나요?",
+            a: "모든 페이지 녹음이 끝나면 「제작 완료 및 편집 잠금」을 누를 수 있습니다. 잠금 상태에서는 페이지를 눌러도 바로 읽기 재생으로 열리며 삭제·재녹음이 차단됩니다. 다시 편집하려면 보호자 확인을 통과해야 하며 화면을 나가면 자동으로 다시 잠깁니다."
+          },
+          {
+            q: "3. iCloud 동기화를 켰는데 '파일' 앱에 책이 보이지 않습니다.",
+            a: "Kinecho는 iCloud Drive가 아닌 Apple CloudKit 비공개 DB를 사용합니다. 같은 Apple ID를 쓰는 다른 iPhone·iPad에서도 설정 > iCloud 동기화를 켜면 직접 만든 책이 자동으로 동기화됩니다(샘플 책 제외)."
+          },
+          {
+            q: "4. 7일 무료 체험, 구독 해지 및 기존 평생 이용권 안내",
+            a: "연간 구독은 7일 무료 체험이 포함되며 iOS 설정 > Apple ID > 구독에서 언제든 해지할 수 있습니다. 이전 버전 영구 구매 고객은 '구매 복원'으로 기존 혜택을 유지할 수 있습니다."
+          },
+          {
+            q: "5. 영상이나 카드를 사진 보관함에 저장할 수 있나요?",
+            a: "네. QR 코드가 담긴 목소리 카드와 Pro 무제한 1080p HD 영상 모두 공유 화면 및 작업 목록에서 바로 '사진에 저장'할 수 있습니다."
+          }
+        ],
+        checklistTitle: "문의 시 함께 보내주시면 좋은 정보",
+        checklistLead: "lovework.x@outlook.com 으로 문의하실 때 아래 내용을 함께 적어주세요:",
+        checklist: [
+          "기기 모델 및 iOS / iPadOS 버전",
+          "Kinecho 앱 버전(설정 > 정보에서 확인)",
+          "문제 화면 스크린샷 또는 오류 메시지"
+        ],
+        footerCopy: "© 2026 Kinecho · 로컬 우선 가족 목소리 그림책"
+      },
+      es: {
+        htmlLang: "es",
+        pageTitle: "Kinecho — Soporte y Preguntas Frecuentes",
+        nav: ["Inicio", "Soporte", "Privacidad"],
+        eyebrow: "Centro de ayuda",
+        title: "Soporte y comentarios de Kinecho",
+        meta: "Correo: lovework.x@outlook.com · Respondemos normalmente en 24–48 h",
+        lead: "¿Necesitas ayuda con el escáner, las grabaciones, la sincronización iCloud o tu suscripción a Kinecho Pro? Consulta estas respuestas o escríbenos.",
+        emailBtn: "Enviar correo a Soporte",
+        manageSubBtn: "Gestionar suscripciones Apple",
+        storeBtn: "Ver en App Store",
+        faqTitle: "Preguntas frecuentes (FAQ)",
+        faqs: [
+          {
+            q: "1. ¿Cómo creo rápidamente mi primer cuento?",
+            a: "Usa «Escaneo múltiple» o «Seleccionar varias fotos» y aprovecha «Guardar y grabar siguiente» para grabar página tras página sin interrupciones."
+          },
+          {
+            q: "2. ¿Cómo protege el bloqueo de edición?",
+            a: "Al terminar todas las páginas pulsa «Finalizar y bloquear edición». Mientras está bloqueado, tocar una página abre directamente el lector para escuchar y oculta borrar/editar. Para modificarlo se requiere verificación parental y se vuelve a bloquear al salir."
+          },
+          {
+            q: "3. ¿Por qué no veo mis cuentos en la app Archivos de iCloud?",
+            a: "Kinecho usa la base de datos privada CloudKit de Apple, no una carpeta de iCloud Drive. Activa la sincronización en Ajustes en tus dispositivos con el mismo Apple ID (el cuento de ejemplo no se sincroniza)."
+          },
+          {
+            q: "4. ¿Cómo guardo tarjetas QR o videos completos en Fotos?",
+            a: "Desde la ventana de compartir o la lista de tareas de video puedes pulsar «Guardar en Fotos». Kinecho Pro desbloquea videos HD 1080p sin límite de duración ni marca de agua."
+          }
+        ],
+        checklistTitle: "Qué incluir en tu mensaje",
+        checklistLead: "Al escribir a lovework.x@outlook.com, incluye por favor:",
+        checklist: [
+          "Modelo de dispositivo y versión de iOS / iPadOS",
+          "Versión de Kinecho (visible en Ajustes > Acerca de)",
+          "Capturas de pantalla o el mensaje de error exacto"
+        ],
+        footerCopy: "© 2026 Kinecho · Cuentos familiares con prioridad local"
+      },
+      fr: {
+        htmlLang: "fr",
+        pageTitle: "Kinecho — Assistance & FAQ",
+        nav: ["Accueil", "Assistance", "Confidentialité"],
+        eyebrow: "Centre d’aide",
+        title: "Assistance et retours Kinecho",
+        meta: "E-mail : lovework.x@outlook.com · Réponse habituelle sous 24 à 48 h",
+        lead: "Besoin d’aide pour numériser un album, enregistrer vos proches, activer iCloud ou gérer Kinecho Pro ? Consultez les réponses ci-dessous ou contactez-nous.",
+        emailBtn: "Contacter par e-mail",
+        manageSubBtn: "Gérer mes abonnements Apple",
+        storeBtn: "Voir sur l’App Store",
+        faqTitle: "Questions fréquentes (FAQ)",
+        faqs: [
+          {
+            q: "1. Comment créer rapidement mon premier livre audio ?",
+            a: "Utilisez la numérisation multi-pages ou la sélection groupée depuis Photos, puis enregistrez enchaînement grâce à « Enregistrer et passer à la page suivante »."
+          },
+          {
+            q: "2. Comment fonctionne le verrouillage d’édition ?",
+            a: "Une fois toutes les pages enregistrées, appuyez sur « Terminer et verrouiller ». Toucher une page lance directement la lecture et masque la suppression/réenregistrement. Le déverrouillage exige une validation parentale et se reverrouille automatiquement."
+          },
+          {
+            q: "3. Pourquoi mes livres synchronisés n’apparaissent-ils pas dans l’app Fichiers ?",
+            a: "Kinecho utilise la base CloudKit privée d’Apple et non un dossier iCloud Drive visible. Activez la synchro dans Réglages sur vos iPhone/iPad connectés au même Apple ID (le livre d’exemple reste local)."
+          },
+          {
+            q: "4. Comment enregistrer les cartes QR et vidéos dans Photos ?",
+            a: "Depuis l’écran de partage ou la liste des tâches vidéo, touchez « Enregistrer dans Photos ». Kinecho Pro débloque des vidéos 1080p sans filigrane et sans limite de durée."
+          }
+        ],
+        checklistTitle: "Informations utiles à joindre",
+        checklistLead: "Lors d’un envoi à lovework.x@outlook.com, merci de préciser :",
+        checklist: [
+          "Modèle d’appareil et version d’iOS / iPadOS",
+          "Numéro de version de Kinecho (Réglages > À propos)",
+          "Captures d’écran ou message d’erreur exact affiché"
+        ],
+        footerCopy: "© 2026 Kinecho · Livres vocaux familiaux locaux d’abord"
+      }
+    };
+
+    function detectLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get("lang");
+      if (queryLang && i18n[queryLang]) return queryLang;
+      const stored = localStorage.getItem("kinecho_lang");
+      if (stored && i18n[stored]) return stored;
+      const raw = (navigator.language || "en").toLowerCase();
+      if (raw.includes("hant") || raw.startsWith("zh-tw") || raw.startsWith("zh-hk") || raw.startsWith("zh-mo")) return "zh-TW";
+      if (raw.startsWith("zh")) return "zh-Hans";
+      if (raw.startsWith("ja")) return "ja";
+      if (raw.startsWith("ko")) return "ko";
+      if (raw.startsWith("es")) return "es";
+      if (raw.startsWith("fr")) return "fr";
+      return "en";
+    }
+
+    function renderSupport(lang) {
+      const key = i18n[lang] ? lang : "en";
+      const t = i18n[key];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("langSelect").value = key;
+
+      document.getElementById("navHome").textContent = t.nav[0];
+      document.getElementById("navSupport").textContent = t.nav[1];
+      document.getElementById("navPrivacy").textContent = t.nav[2];
+      document.getElementById("footHome").textContent = t.nav[0];
+      document.getElementById("footSupport").textContent = t.nav[1];
+      document.getElementById("footPrivacy").textContent = t.nav[2];
+
+      document.getElementById("supEyebrow").textContent = t.eyebrow;
+      document.getElementById("supTitle").textContent = t.title;
+      document.getElementById("supMeta").textContent = t.meta;
+      document.getElementById("supLead").textContent = t.lead;
+      document.getElementById("emailBtn").textContent = t.emailBtn;
+      document.getElementById("manageSubBtn").textContent = t.manageSubBtn;
+      document.getElementById("storeBtn").textContent = t.storeBtn;
+      document.getElementById("faqTitle").textContent = t.faqTitle;
+      document.getElementById("footCopy").textContent = t.footerCopy;
+
+      const faqList = document.getElementById("faqList");
+      faqList.innerHTML = "";
+      t.faqs.forEach((item, index) => {
+        const details = document.createElement("details");
+        details.className = "faq-item";
+        if (index === 0) details.open = true;
+        const summary = document.createElement("summary");
+        summary.textContent = item.q;
+        const body = document.createElement("div");
+        body.className = "faq-body";
+        body.textContent = item.a;
+        details.appendChild(summary);
+        details.appendChild(body);
+        faqList.appendChild(details);
+      });
+
+      document.getElementById("checklistTitle").textContent = t.checklistTitle;
+      document.getElementById("checklistLead").textContent = t.checklistLead;
+      const ul = document.getElementById("checklistItems");
+      ul.innerHTML = "";
+      t.checklist.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const selected = e.target.value;
+      localStorage.setItem("kinecho_lang", selected);
+      renderSupport(selected);
+    });
+
+    renderSupport(detectLang());
+  </script>
 </body>
 </html>

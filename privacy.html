@@ -1,30 +1,557 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinecho - Privacy Policy</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; max-width: 600px; margin: 40px auto; padding: 0 20px; color: #333; }
-        h1 { color: #2b2b2b; }
-        h2 { color: #ff6b6b; margin-top: 30px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinecho — 隐私政策 / Privacy Policy</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <h1>Privacy Policy for Kinecho</h1>
-    <p><strong>Last Updated: June 2026</strong></p>
-    <p>Your privacy, and the privacy of your children, is our highest priority. Kinecho is built from the ground up to be completely safe, pure, and secure.</p>
-    
-    <h2>1. COPPA Compliance (Children's Online Privacy Protection)</h2>
-    <p>Kinecho strictly complies with the Children's Online Privacy Protection Act (COPPA). We do NOT knowingly collect, request, or store any personal information from children under the age of 13.</p>
-    
-    <h2>2. 100% Local Storage</h2>
-    <p>All data created within Kinecho, including <strong>photos of picture books and voice recordings</strong>, is stored <strong>locally on your device</strong> by default. We do not operate external cloud servers for your media content in this version, meaning your family memories stay entirely in your hands.</p>
-    
-    <h2>3. No Accounts, No Trackers, No Ads</h2>
-    <p>Kinecho does not require user registration or accounts. The app contains NO third-party analytics trackers, and absolutely zero advertisements. Your app usage data never leaves your device.</p>
-    
-    <h2>4. Contact Us</h2>
-    <p>If you have any questions regarding this privacy policy, please contact us at: <strong>lovework.x@outlook.com</strong></p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon.png" alt="Kinecho" width="32" height="32" />
+        <span>Kinecho</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" id="navHome">首页</a>
+        <a href="support.html" class="nav-link" id="navSupport">技术支持</a>
+        <a href="privacy.html" class="nav-link is-active" id="navPrivacy">隐私政策</a>
+        <div class="lang-pill">
+          <span aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Language">
+            <option value="zh-Hans">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <section class="doc-hero">
+      <span class="eyebrow" id="docEyebrow">隐私与儿童安全</span>
+      <h1 id="docTitle">Kinecho 隐私政策</h1>
+      <div class="doc-meta" id="docUpdated">最近更新：2026 年 12 月 14 日</div>
+      <p class="doc-lead" id="docLead"></p>
+      <div class="callout-box" id="docCallout"></div>
+    </section>
+
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="index.html" id="footHome">首页</a>
+      <a href="support.html" id="footSupport">技术支持</a>
+      <a href="privacy.html" id="footPrivacy">隐私政策</a>
+      <a href="mailto:lovework.x@outlook.com">lovework.x@outlook.com</a>
+    </div>
+    <div id="footCopy">© 2026 Kinecho · Local-first family voice storybooks</div>
+  </footer>
+
+  <script>
+    const i18n = {
+      "zh-Hans": {
+        htmlLang: "zh-Hans",
+        pageTitle: "Kinecho — 隐私政策",
+        nav: ["首页", "技术支持", "隐私政策"],
+        eyebrow: "隐私与儿童安全",
+        title: "Kinecho 隐私政策",
+        updated: "最近更新：2026 年 12 月 14 日 · 适用版本：Kinecho 1.3 及以上",
+        lead: "孩子和家庭的隐私是 Kinecho 最核心的设计前提。本应用从零开始围绕「本机优先」和「零第三方追踪」构建。",
+        callout: "核心承诺：我们不收集您的个人身份信息，不投放广告，不使用第三方统计分析 SDK，也不在自有服务器存储您的绘本照片或家人录音。",
+        sections: [
+          {
+            heading: "1. 儿童隐私保护（COPPA 合规）与家长门控",
+            paragraphs: [
+              "Kinecho 严格遵守《儿童在线隐私保护法》（COPPA）及相关儿童隐私规范。我们不会主动向 13 岁以下儿童收集、请求或存储任何个人资料。",
+              "所有涉及应用内购买、恢复购买、对外分享（视频/卡片/推荐链接）、访问外部网页以及解锁已锁定绘本编辑权限的操作，均内置家长算式验证门控（Parental Gate），防止儿童误操作。"
+            ]
+          },
+          {
+            heading: "2. 默认本机存储与可选 iCloud 私有同步",
+            paragraphs: [
+              "您创建的绘本封面、页面照片、家人录音、文字备注和导出记录，默认仅保存在您设备的本地沙盒存储中。",
+              "若您订阅 Kinecho Pro 并在「设置 > iCloud 同步」中主动开启同步，应用会通过 Apple CloudKit 将自建绘本与音视频资源加密同步至您个人 Apple ID 下的 CloudKit 私有数据库（Private Database），仅用于在您自己的多台设备上保持一致。开发者及任何第三方均无法读取或访问您的私有云端数据。"
+            ],
+            bullets: [
+              "您可以随时在应用内关闭「iCloud 自动同步」，停止后续上传或拉取。",
+              "内置示例绘本（《月亮想睡觉》）不参与 iCloud 上传。",
+              "您导出生成的声音成就卡片（JPG）与故事视频（MP4）仅在本地临时合成并由您主动分享或保存。"
+            ]
+          },
+          {
+            heading: "3. 系统权限用途明细",
+            paragraphs: [
+              "Kinecho 仅在您使用对应功能时向系统申请必要权限，并严格限定在以下用途内："
+            ],
+            permissions: [
+              { name: "相机权限", detail: "用于拍摄或连拍扫描实体绘本页面和封面照片。" },
+              { name: "麦克风权限", detail: "用于为每一页录制父母、祖辈或家人的讲故事声音。" },
+              { name: "照片读取权限", detail: "用于从系统相册选取已拍好的绘本页面或封面照片。" },
+              { name: "照片仅添加权限", detail: "用于将生成的声音成就卡片与故事视频保存到您的系统相册，不读取相册既有内容。" },
+              { name: "后台音频权限", detail: "用于在儿童阅读、熄屏或使用睡前定时器时保持故事音频播放。" }
+            ]
+          },
+          {
+            heading: "4. 无账号、无广告、无第三方追踪",
+            paragraphs: [
+              "Kinecho 不要求注册或登录自有账号，不包含任何广告 SDK，也不接入任何第三方行为统计、画像追踪或崩溃监控 SDK。应用内的共享链接仅携带通用落地页统计参数（例如分享类型与方案标识），不包含绘本 ID、书名、孩子昵称或录音内容。",
+              "当您在设置页主动点击「检查更新」时，应用仅会直接请求苹果官方公开的 iTunes Store 查询接口（itunes.apple.com/lookup）以比对最新版本号，不上传任何设备或个人数据。"
+            ]
+          },
+          {
+            heading: "5. 应用内购买与订阅处理",
+            paragraphs: [
+              "Kinecho Pro 订阅（含年度 7 天免费试用及月度方案）和老用户买断权益恢复均完全通过 Apple StoreKit 与 App Store 结算处理。我们不接触、不收集也不保存您的银行卡、账单地址或 Apple ID 凭证。您可随时前往「系统设置 > Apple ID > 订阅」管理或取消订阅。"
+            ]
+          },
+          {
+            heading: "6. 您的数据控制与删除权",
+            paragraphs: [
+              "您对本应用中的所有数据拥有完全控制权："
+            ],
+            bullets: [
+              "删除本地数据：可在应用内删除任意页面、整本绘本或卸载应用即可彻底移除本机数据。",
+              "导出备份迁移：可通过单本 .kecho 或批量 .kecholibrary 归档文件自行保存或删除。",
+              "删除 iCloud 数据：在应用内删除绘本后会同步标记云端删除；您也可以在 iOS「系统设置 > Apple ID > iCloud > 管理储存空间」中清除 Kinecho 的全部 CloudKit 数据。"
+            ]
+          },
+          {
+            heading: "7. 联系我们",
+            paragraphs: [
+              "如对本隐私政策有任何疑问、建议或儿童隐私相关请求，请发送邮件至：lovework.x@outlook.com，我们将在 24–48 小时内回复。"
+            ]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · 本地优先的家庭声音绘本"
+      },
+      "zh-TW": {
+        htmlLang: "zh-Hant",
+        pageTitle: "Kinecho — 隱私政策",
+        nav: ["首頁", "技術支援", "隱私政策"],
+        eyebrow: "隱私與兒童安全",
+        title: "Kinecho 隱私政策",
+        updated: "最近更新：2026 年 12 月 14 日 · 適用版本：Kinecho 1.3 及以上",
+        lead: "孩子與家庭的隱私是 Kinecho 最核心的設計前提。本 App 從零開始圍繞「本機優先」與「零第三方追蹤」建構。",
+        callout: "核心承諾：我們不收集您的個人身分資訊，不投放廣告，不使用第三方分析 SDK，也不在自有伺服器儲存您的繪本照片或家人錄音。",
+        sections: [
+          {
+            heading: "1. 兒童隱私保護（COPPA 合規）與家長驗證",
+            paragraphs: [
+              "Kinecho 嚴格遵守《兒童線上隱私權保護法》（COPPA）。我們不會主動向 13 歲以下兒童收集、請求或儲存任何個人資訊。",
+              "所有涉及 App 內購買、恢復購買、對外分享、開啟外部連結以及解鎖已鎖定繪本編輯權限的操作，皆內建家長算式確認機制，防止兒童誤觸。"
+            ]
+          },
+          {
+            heading: "2. 預設本機儲存與選用 iCloud 私有同步",
+            paragraphs: [
+              "您建立的繪本封面、頁面照片、家人錄音與備註預設僅儲存在您裝置的本機空間中。",
+              "若您訂閱 Kinecho Pro 並在「設定 > iCloud 同步」主動開啟功能，App 會透過 Apple CloudKit 將自建繪本與影音檔同步至您個人 Apple ID 的 CloudKit 私有資料庫，開發者無法存取或讀取您的任何內容。"
+            ]
+          },
+          {
+            heading: "3. 系統權限用途說明",
+            paragraphs: ["Kinecho 僅於使用對應功能時申請以下系統權限："],
+            permissions: [
+              { name: "相機權限", detail: "用於拍攝或連拍掃描實體繪本頁面與封面。" },
+              { name: "麥克風權限", detail: "用於錄製父母或家人講故事的聲音。" },
+              { name: "照片讀取權限", detail: "用於從相簿選取既有的繪本頁面照片。" },
+              { name: "照片僅加入權限", detail: "用於將產生的聲音卡片與故事影片儲存到您的系統相簿。" },
+              { name: "背景音訊權限", detail: "用於閱讀或睡前定時播放期間維持音訊不中斷。" }
+            ]
+          },
+          {
+            heading: "4. 無帳號、無廣告、無第三方追蹤",
+            paragraphs: [
+              "Kinecho 不需要登入或註冊帳號，不含任何廣告或第三方追蹤分析工具。僅於您主動點擊「檢查更新」時會向 Apple 官方 iTunes Lookup 介面查詢版本號。"
+            ]
+          },
+          {
+            heading: "5. App 內購買與訂閱",
+            paragraphs: [
+              "Kinecho Pro 訂閱與恢復購買全程由 Apple StoreKit 與 App Store 安全處理，我們不接觸或儲存任何付款資訊。"
+            ]
+          },
+          {
+            heading: "6. 資料控制與刪除",
+            paragraphs: [
+              "您可隨時在 App 內刪除頁面或繪本、匯出 .kecho 備份，或於 iOS 系統設定中的 Apple ID > iCloud 管理與清除雲端資料。"
+            ]
+          },
+          {
+            heading: "7. 聯絡我們",
+            paragraphs: [
+              "如有任何隱私權疑問，請來信至：lovework.x@outlook.com（24–48 小時內回覆）。"
+            ]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · 本機優先的家庭聲音繪本"
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "Kinecho — Privacy Policy",
+        nav: ["Home", "Support", "Privacy"],
+        eyebrow: "Privacy & Child Safety",
+        title: "Kinecho Privacy Policy",
+        updated: "Last Updated: December 14, 2026 · Applies to Kinecho 1.3+",
+        lead: "Your privacy—and your child’s privacy—is foundational to Kinecho. Every part of the app is engineered to be local-first, ad-free, and tracker-free.",
+        callout: "Core Promise: We do not collect personal information, show ads, embed third-party analytics SDKs, or store your photos and family recordings on our own servers.",
+        sections: [
+          {
+            heading: "1. COPPA Compliance & Parental Gates",
+            paragraphs: [
+              "Kinecho complies with the Children’s Online Privacy Protection Act (COPPA). We do not knowingly collect, request, or store personal data from children under 13.",
+              "Actions involving purchases, restoring purchases, external sharing, opening external web links, and unlocking finished books for editing are protected by an arithmetic Parental Gate."
+            ]
+          },
+          {
+            heading: "2. Local-First Storage & Optional Private iCloud Sync",
+            paragraphs: [
+              "Storybook covers, page photos, voice recordings, and notes are stored locally on your device by default.",
+              "If you subscribe to Kinecho Pro and manually turn on \"iCloud Auto Sync\" in Settings, your personal books and media sync via Apple CloudKit strictly within your own Apple ID’s Private Cloud Database. The developer has no access to view or read your content."
+            ],
+            bullets: [
+              "You can switch off iCloud Auto Sync anytime inside Kinecho Settings.",
+              "The built-in sample book is excluded from iCloud sync.",
+              "Generated QR milestone cards (JPG) and story videos (MP4) are created locally on-device for your personal sharing or saving."
+            ]
+          },
+          {
+            heading: "3. System Permissions We Request",
+            paragraphs: ["Kinecho requests permissions only when you use the corresponding feature:"],
+            permissions: [
+              { name: "Camera", detail: "Used to scan and photograph physical picture book pages and covers." },
+              { name: "Microphone", detail: "Used to record parents, grandparents, and family members reading each page." },
+              { name: "Photo Library (Read)", detail: "Used when choosing existing photos of book pages from your library." },
+              { name: "Photo Library (Add-Only)", detail: "Used exclusively to save generated voice cards and story videos to Photos." },
+              { name: "Background Audio", detail: "Used to continue audio playback while locked or using the Sleep Timer." }
+            ]
+          },
+          {
+            heading: "4. No Accounts, No Ads, No Third-Party Trackers",
+            paragraphs: [
+              "Kinecho requires no sign-up or account and includes zero advertising or analytics trackers. Generated share links contain only generic landing parameters (share type and plan flag)—never book IDs, titles, child names, or recordings.",
+              "If you tap \"Check for Updates\" in Settings, Kinecho checks Apple’s public iTunes Lookup endpoint (itunes.apple.com/lookup) for the latest App Store version without transmitting device identifiers."
+            ]
+          },
+          {
+            heading: "5. In-App Purchases & Subscriptions",
+            paragraphs: [
+              "All Kinecho Pro subscriptions, 7-day free trials, and legacy purchase restorations are handled securely by Apple App Store (StoreKit). We never receive or store payment card details or Apple ID credentials. You can manage or cancel anytime in iOS Settings > Apple ID > Subscriptions."
+            ]
+          },
+          {
+            heading: "6. Your Data Control & Deletion",
+            paragraphs: ["You remain in full control of all data created in Kinecho:"],
+            bullets: [
+              "Remove pages or books inside the app, or delete the app to erase local files.",
+              "Export portable .kecho or .kecholibrary archives for personal backup.",
+              "Manage or purge CloudKit private storage anytime from iOS Settings > Apple ID > iCloud > Manage Storage."
+            ]
+          },
+          {
+            heading: "7. Contact Us",
+            paragraphs: [
+              "If you have any privacy questions or requests, please email lovework.x@outlook.com. We reply within 24–48 hours."
+            ]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · Local-first family voice storybooks"
+      },
+      ja: {
+        htmlLang: "ja",
+        pageTitle: "Kinecho — プライバシーポリシー",
+        nav: ["ホーム", "サポート", "プライバシー"],
+        eyebrow: "プライバシーと安全",
+        title: "Kinecho プライバシーポリシー",
+        updated: "最終更新日：2026年12月14日 · 対象：Kinecho 1.3以降",
+        lead: "お子さまとご家族のプライバシー保護は Kinecho の最優先事項です。ローカル優先・広告なし・トラッキングなしで設計されています。",
+        callout: "お約束：個人情報の収集、広告表示、サードパーティ分析SDKの導入、自社サーバーへの写真・音声の保存は一切行いません。",
+        sections: [
+          {
+            heading: "1. 児童プライバシー保護（COPPA）と保護者ゲート",
+            paragraphs: [
+              "Kinecho は COPPA に準拠し、13歳未満のお子さまから個人情報を収集・保存しません。課金、外部共有、外部リンクの閲覧、ロック済み絵本の編集解除には保護者向けの計算確認（ペアレンタルゲート）を設けています。"
+            ]
+          },
+          {
+            heading: "2. ローカル保存と任意の iCloud プライベート同期",
+            paragraphs: [
+              "撮影した絵本画像・録音・メモは初期状態で端末内にのみ保存されます。Kinecho Pro をご利用の方が設定で iCloud 同期をオンにした場合のみ、ご自身の Apple ID の CloudKit プライベートデータベースに安全に同期されます。開発者が閲覧することはできません。"
+            ]
+          },
+          {
+            heading: "3. アクセス権限の用途",
+            paragraphs: ["各機能のご利用時にのみ、以下の権限をリクエストします："],
+            permissions: [
+              { name: "カメラ", detail: "絵本のページや表紙を撮影・スキャンするために使用します。" },
+              { name: "マイク", detail: "ご家族の読み聞かせ音声を録音するために使用します。" },
+              { name: "写真（読み込み）", detail: "写真ライブラリから既存の絵本ページ画像を選ぶために使用します。" },
+              { name: "写真（追加のみ）", detail: "作成したシェアカードや絵本動画を写真アプリに保存するために使用します。" },
+              { name: "バックグラウンドオーディオ", detail: "画面ロック中やスリープタイマー利用中に音声を再生し続けるために使用します。" }
+            ]
+          },
+          {
+            heading: "4. アカウント不要・広告なし・トラッカーなし",
+            paragraphs: [
+              "会員登録やログインは不要で、広告や解析トラッカーは含みません。設定の「アップデートを確認」を実行した場合のみ、Apple 公式の iTunes Lookup API に最新バージョンを照会します。"
+            ]
+          },
+          {
+            heading: "5. アプリ内課金とデータ削除",
+            paragraphs: [
+              "サブスクリプション決済はすべて Apple StoreKit により処理されます。アプリ内からの削除や iOS 設定 ＞ Apple ID ＞ iCloud からいつでもご自身のデータを管理・削除できます。"
+            ]
+          },
+          {
+            heading: "6. お問い合わせ",
+            paragraphs: ["ご質問は lovework.x@outlook.com までお送りください（通常24〜48時間以内に返信します）。"]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · ローカル優先の家族の声の絵本"
+      },
+      ko: {
+        htmlLang: "ko",
+        pageTitle: "Kinecho — 개인정보처리방침",
+        nav: ["홈", "지원", "개인정보처리방침"],
+        eyebrow: "개인정보 및 아동 보호",
+        title: "Kinecho 개인정보처리방침",
+        updated: "최종 업데이트: 2026년 12월 14일 · Kinecho 1.3 이상",
+        lead: "아이와 가족의 개인정보 보호는 Kinecho의 핵심 원칙입니다. 로컬 우선, 무광고, 무추적 구조로 제작되었습니다.",
+        callout: "핵심 약속: 개인정보를 수집하지 않으며, 광고·제3자 분석 도구를 넣지 않고, 개발자 서버에 그림책 사진이나 녹음을 저장하지 않습니다.",
+        sections: [
+          {
+            heading: "1. 아동 개인정보 보호(COPPA) 및 보호자 확인",
+            paragraphs: [
+              "Kinecho는 만 13세 미만 아동의 개인정보를 수집하거나 저장하지 않습니다. 결제, 외부 공유, 외부 링크 이동 및 잠긴 책 편집 해제에는 보호자 수학 확인이 적용됩니다."
+            ]
+          },
+          {
+            heading: "2. 기본 기기 저장 및 선택적 iCloud 비공개 동기화",
+            paragraphs: [
+              "모든 그림책 사진, 음성 녹음, 메모는 기본적으로 사용자 기기 내부에만 저장됩니다. Kinecho Pro 사용자가 설정에서 iCloud 동기화를 켠 경우에만 사용자 개인 Apple ID의 CloudKit 비공개 데이터베이스에 동기화되며 개발자는 접근할 수 없습니다."
+            ]
+          },
+          {
+            heading: "3. 시스템 권한 사용 목적",
+            paragraphs: ["해당 기능을 사용할 때만 아래 권한을 요청합니다:"],
+            permissions: [
+              { name: "카메라", detail: "종이 그림책 페이지와 표지를 촬영·스캔하기 위해 사용합니다." },
+              { name: "마이크", detail: "부모님과 가족의 목소리를 녹음하기 위해 사용합니다." },
+              { name: "사진(읽기)", detail: "사진 보관함에서 기존 그림책 페이지 사진을 선택하기 위해 사용합니다." },
+              { name: "사진(추가 전용)", detail: "생성된 목소리 카드와 이야기 영상을 사진 앱에 저장하기 위해 사용합니다." },
+              { name: "백그라운드 오디오", detail: "화면이 꺼지거나 수면 타이머 작동 중에도 오디오를 재생하기 위해 사용합니다." }
+            ]
+          },
+          {
+            heading: "4. 계정·광고·추적 없음 및 인앱 결제",
+            paragraphs: [
+              "회원가입, 광고, 제3자 분석 SDK가 전혀 없습니다. 모든 구독 및 결제는 Apple StoreKit과 App Store에서 안전하게 처리되며, 설정에서 언제든 로컬/iCloud 데이터를 삭제할 수 있습니다."
+            ]
+          },
+          {
+            heading: "5. 문의하기",
+            paragraphs: ["개인정보 관련 문의는 lovework.x@outlook.com 으로 연락해 주세요(24~48시간 내 답변)."]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · 로컬 우선 가족 목소리 그림책"
+      },
+      es: {
+        htmlLang: "es",
+        pageTitle: "Kinecho — Política de Privacidad",
+        nav: ["Inicio", "Soporte", "Privacidad"],
+        eyebrow: "Privacidad y seguridad infantil",
+        title: "Política de Privacidad de Kinecho",
+        updated: "Última actualización: 14 de diciembre de 2026 · Kinecho 1.3+",
+        lead: "La privacidad de tu familia y de tus hijos es nuestra prioridad. Kinecho está diseñado para funcionar primero en local, sin anuncios ni rastreadores.",
+        callout: "Compromiso clave: No recopilamos datos personales, no mostramos anuncios, no usamos analíticas de terceros ni almacenamos tus fotos o audios en servidores propios.",
+        sections: [
+          {
+            heading: "1. Cumplimiento COPPA y control parental",
+            paragraphs: [
+              "Kinecho cumple con COPPA y no recopila datos personales de menores de 13 años. Las compras, restauraciones, enlaces externos, envíos compartidos y el desbloqueo de libros protegidos requieren superar una verificación parental matemática."
+            ]
+          },
+          {
+            heading: "2. Almacenamiento local y sincronización privada iCloud opcional",
+            paragraphs: [
+              "Por defecto, las fotos, grabaciones y notas permanecen en tu dispositivo. Si activas la sincronización iCloud con Kinecho Pro, los datos se guardan exclusivamente en la base de datos privada CloudKit de tu propio Apple ID; el desarrollador no puede acceder a ellos."
+            ]
+          },
+          {
+            heading: "3. Permisos del sistema",
+            paragraphs: ["Solo solicitamos permisos cuando utilizas la función correspondiente:"],
+            permissions: [
+              { name: "Cámara", detail: "Para fotografiar y escanear páginas de libros." },
+              { name: "Micrófono", detail: "Para grabar la voz de padres, abuelos y familiares." },
+              { name: "Fotos (lectura)", detail: "Para elegir fotos ya guardadas de páginas de libros." },
+              { name: "Fotos (solo añadir)", detail: "Para guardar tarjetas QR y videos generados en tu fototeca." },
+              { name: "Audio en segundo plano", detail: "Para seguir escuchando con la pantalla bloqueada o con el temporizador." }
+            ]
+          },
+          {
+            heading: "4. Sin cuentas, sin rastreo, pagos por App Store y eliminación",
+            paragraphs: [
+              "No hay cuentas ni analíticas de terceros. Las suscripciones se procesan íntegramente mediante Apple StoreKit y puedes borrar libros locales o datos en iCloud cuando quieras."
+            ]
+          },
+          {
+            heading: "5. Contacto",
+            paragraphs: ["Para cualquier consulta sobre privacidad, escribe a lovework.x@outlook.com (respuesta en 24–48 h)."]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · Cuentos familiares con prioridad local"
+      },
+      fr: {
+        htmlLang: "fr",
+        pageTitle: "Kinecho — Politique de Confidentialité",
+        nav: ["Accueil", "Assistance", "Confidentialité"],
+        eyebrow: "Confidentialité & protection des enfants",
+        title: "Politique de Confidentialité de Kinecho",
+        updated: "Dernière mise à jour : 14 décembre 2026 · Kinecho 1.3+",
+        lead: "La confidentialité de votre famille et de vos enfants est au cœur de Kinecho : stockage local prioritaire, zéro publicité et zéro pistage.",
+        callout: "Engagement essentiel : Nous ne collectons aucune donnée personnelle, n’affichons aucune publicité, n’intégrons aucun outil d’analyse tiers et ne stockons aucun média sur nos serveurs.",
+        sections: [
+          {
+            heading: "1. Conformité COPPA et contrôle parental",
+            paragraphs: [
+              "Kinecho respecte la réglementation COPPA et ne collecte aucune donnée auprès des enfants de moins de 13 ans. Les achats, partages externes, liens web et le déverrouillage des livres protégés nécessitent une validation parentale."
+            ]
+          },
+          {
+            heading: "2. Stockage local et synchro iCloud privée optionnelle",
+            paragraphs: [
+              "Par défaut, vos photos, enregistrements vocaux et notes restent uniquement sur votre appareil. Si vous activez iCloud avec Kinecho Pro, vos données sont synchronisées dans la base CloudKit privée de votre propre Apple ID, inaccessible au développeur."
+            ]
+          },
+          {
+            heading: "3. Autorisations système demandées",
+            paragraphs: ["Les autorisations ne sont demandées que lors de l’utilisation de chaque fonction :"],
+            permissions: [
+              { name: "Appareil photo", detail: "Pour numériser et photographier les pages de vos livres." },
+              { name: "Micro", detail: "Pour enregistrer la voix des parents et des proches." },
+              { name: "Photos (lecture)", detail: "Pour sélectionner des photos existantes de pages de livres." },
+              { name: "Photos (ajout seul)", detail: "Pour enregistrer les cartes QR et vidéos générées dans Photos." },
+              { name: "Audio en arrière-plan", detail: "Pour poursuivre la lecture écran verrouillé ou avec le minuteur." }
+            ]
+          },
+          {
+            heading: "4. Aucun compte, paiements App Store & suppression",
+            paragraphs: [
+              "Aucun compte ni traceur tiers n’est utilisé. Les abonnements passent exclusivement par Apple StoreKit et vous pouvez supprimer à tout moment vos données locales ou iCloud."
+            ]
+          },
+          {
+            heading: "5. Contact",
+            paragraphs: ["Pour toute question relative à la confidentialité : lovework.x@outlook.com (réponse sous 24–48 h)."]
+          }
+        ],
+        footerCopy: "© 2026 Kinecho · Livres vocaux familiaux locaux d’abord"
+      }
+    };
+
+    function detectLang() {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get("lang");
+      if (queryLang && i18n[queryLang]) return queryLang;
+      const stored = localStorage.getItem("kinecho_lang");
+      if (stored && i18n[stored]) return stored;
+      const raw = (navigator.language || "en").toLowerCase();
+      if (raw.includes("hant") || raw.startsWith("zh-tw") || raw.startsWith("zh-hk") || raw.startsWith("zh-mo")) return "zh-TW";
+      if (raw.startsWith("zh")) return "zh-Hans";
+      if (raw.startsWith("ja")) return "ja";
+      if (raw.startsWith("ko")) return "ko";
+      if (raw.startsWith("es")) return "es";
+      if (raw.startsWith("fr")) return "fr";
+      return "en";
+    }
+
+    function renderPrivacy(lang) {
+      const key = i18n[lang] ? lang : "en";
+      const t = i18n[key];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("langSelect").value = key;
+
+      document.getElementById("navHome").textContent = t.nav[0];
+      document.getElementById("navSupport").textContent = t.nav[1];
+      document.getElementById("navPrivacy").textContent = t.nav[2];
+      document.getElementById("footHome").textContent = t.nav[0];
+      document.getElementById("footSupport").textContent = t.nav[1];
+      document.getElementById("footPrivacy").textContent = t.nav[2];
+
+      document.getElementById("docEyebrow").textContent = t.eyebrow;
+      document.getElementById("docTitle").textContent = t.title;
+      document.getElementById("docUpdated").textContent = t.updated;
+      document.getElementById("docLead").textContent = t.lead;
+      document.getElementById("docCallout").textContent = t.callout;
+      document.getElementById("footCopy").textContent = t.footerCopy;
+
+      const container = document.getElementById("sectionsContainer");
+      container.innerHTML = "";
+
+      t.sections.forEach((sec) => {
+        const card = document.createElement("section");
+        card.className = "doc-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = sec.heading;
+        card.appendChild(h2);
+
+        if (sec.paragraphs) {
+          sec.paragraphs.forEach((text) => {
+            const p = document.createElement("p");
+            p.textContent = text;
+            card.appendChild(p);
+          });
+        }
+
+        if (sec.bullets) {
+          const ul = document.createElement("ul");
+          sec.bullets.forEach((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+
+        if (sec.permissions) {
+          const grid = document.createElement("div");
+          grid.className = "perm-grid";
+          sec.permissions.forEach((perm) => {
+            const item = document.createElement("div");
+            item.className = "perm-item";
+            const strong = document.createElement("strong");
+            strong.textContent = perm.name;
+            const span = document.createElement("span");
+            span.textContent = perm.detail;
+            item.appendChild(strong);
+            item.appendChild(span);
+            grid.appendChild(item);
+          });
+          card.appendChild(grid);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const selected = e.target.value;
+      localStorage.setItem("kinecho_lang", selected);
+      renderPrivacy(selected);
+    });
+
+    renderPrivacy(detectLang());
+  </script>
 </body>
 </html>
